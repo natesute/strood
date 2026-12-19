@@ -27,6 +27,7 @@ import {
 import { saveRecoverySnapshot, listRecoverySnapshots, clearRecoverySnapshots } from './src/recovery.js';
 import { parseTracks, routeTracksForPlayback } from './src/tracks.js';
 import {
+  installPlaybackAudioContext,
   ensureMasterEngine,
   readMasterMeter,
   setOrbitAudibility,
@@ -55,7 +56,10 @@ import { createGraphViewController } from './src/graph-view.js';
 import { buildSongGraph, collectGraphActivityHaps } from './src/graph-model.js';
 import { openPatchEditor, prepareOptionalSystems } from './src/optional-systems.js';
 import { describeError, inferErrorLine, showToast, trapFocus } from './src/ui.js';
+import { createSchedulerTimer } from './src/scheduler-clock.js';
 import initialSongCode from './songs/ms jackson.strudel?raw';
+
+installPlaybackAudioContext();
 
 const DEFAULT_SONG_NAME = 'ms jackson';
 
@@ -504,6 +508,7 @@ const editor = new StrudelMirror({
   root: document.getElementById('editor'),
   defaultOutput: webaudioOutput,
   getTime: () => getAudioContext().currentTime,
+  ...createSchedulerTimer(window),
   transpiler,
   initialCode: localStorage.getItem('strudel_code') ?? initialSongCode,
   drawTime: [-1, 1],
@@ -1198,6 +1203,7 @@ document.addEventListener('visibilitychange', () => {
 
 /* ── Ripples (canvas-based, one canvas per scroller) ──────── */
 
+const reducedRippleMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const RIPPLE_DURATION = 400; // ms per ripple animation
 const MAX_ACTIVE_RIPPLES = 96;
 const rippleCanvases = new Map(); // scroller -> { canvas, ctx, w, h }
@@ -1340,7 +1346,7 @@ function strokeRippleBatches(ctx, colorGroups) {
 
 function drawRipples() {
   rippleRAF = 0;
-  if (editorsContainer.hidden) {
+  if (editorsContainer.hidden || document.hidden || reducedRippleMotion.matches) {
     activeRipples.length = 0;
     for (const { canvas, ctx, w, h } of rippleCanvases.values()) {
       ctx.clearRect(0, 0, w || canvas.width, h || canvas.height);
@@ -1646,6 +1652,11 @@ function secondaryHighlightMarks(view, haps, nowMs) {
 
 /** Ripples — onset fires immediately, held notes pulse at slow sustain rate */
 function emitHapRipples(haps, now) {
+  if (document.hidden || editorsContainer.hidden || reducedRippleMotion.matches) {
+    liveHaps.clear();
+    currentRippleIds.clear();
+    return;
+  }
   currentRippleIds.clear();
 
   for (const hap of haps) {
@@ -2053,7 +2064,7 @@ async function showHistory(panel, name, showList) {
 }
 
 async function showSongBrowser() {
-  closeSongBrowser();
+  if (songBrowserEl) closeSongBrowser();
   const overlay = document.createElement('div');
   overlay.id = 'song-browser';
   overlay.setAttribute('role', 'dialog');
@@ -2075,9 +2086,20 @@ async function showSongBrowser() {
 
   const showList = async () => {
     panel.replaceChildren();
+    const loading = document.createElement('p');
+    loading.className = 'song-empty';
+    loading.setAttribute('role', 'status');
+    loading.textContent = 'Loading songs…';
+    panel.appendChild(loading);
+    overlay.focus();
     let songs = [];
     try { songs = await listSongs(); }
-    catch (error) { showDiagnostic(error); closeSongBrowser(); return; }
+    catch (error) {
+      if (songBrowserEl !== overlay) return;
+      showDiagnostic(error); closeSongBrowser(); return;
+    }
+    if (songBrowserEl !== overlay) return;
+    panel.replaceChildren();
 
     const header = document.createElement('div');
     header.className = 'song-browser-header';
@@ -2097,7 +2119,15 @@ async function showSongBrowser() {
     panel.appendChild(rows);
     const renderRows = (query = '') => {
       rows.replaceChildren();
-      songs.filter((song) => song.name.toLowerCase().includes(query.toLowerCase())).forEach((song) => {
+      const matches = songs.filter((song) => song.name.toLowerCase().includes(query.trim().toLowerCase()));
+      if (!matches.length) {
+        const empty = document.createElement('p');
+        empty.className = 'song-empty';
+        empty.setAttribute('role', 'status');
+        empty.textContent = songs.length ? 'No songs match your search.' : 'Create a song to start your library.';
+        rows.appendChild(empty);
+      }
+      matches.forEach((song) => {
         const row = document.createElement('div');
         row.className = 'song-row';
         const label = document.createElement('button');

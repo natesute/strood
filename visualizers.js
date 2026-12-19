@@ -1,3 +1,4 @@
+import { paintInterferenceValues } from './src/interference-field.js';
 import { registerWidget, setWidget } from '@strudel/codemirror';
 import { getFrequency, freqToMidi, midiToFreq } from '@strudel/core';
 import { analysers, drawTimeScope, getAnalyzerData } from '@strudel/webaudio';
@@ -34,11 +35,15 @@ function setCanvasBuffer(entry, enabled) {
   if (!entry?.canvas) return;
   entry.canvas.width = enabled ? entry.pixelWidth : 1;
   entry.canvas.height = enabled ? entry.pixelHeight : 1;
-  if (!enabled) entry.canvas.getContext('2d')?.clearRect(0, 0, 1, 1);
+  if (!enabled) {
+    entry.canvas.getContext('2d')?.clearRect(0, 0, 1, 1);
+    entry.releaseCache?.();
+  }
 }
 
 function releaseCanvas(entry) {
   if (!entry?.canvas) return;
+  entry.releaseCache?.();
   canvasObserver?.unobserve(entry.canvas);
   observedCanvases.delete(entry.canvas);
   visibleCanvases.delete(entry.canvas);
@@ -110,6 +115,7 @@ function createPaintGate(canvas, fps = 24) {
     const now = performance.now();
     if (now - lastPaint < frameLength) return false;
     lastPaint = now;
+    canvas.__stroodPaintRevision = (canvas.__stroodPaintRevision || 0) + 1;
     return true;
   };
 }
@@ -886,6 +892,10 @@ registerWidget('_interference', (id, options = {}, pat) => {
   const ctx = canvas.getContext('2d');
   const shouldPaint = createPaintGate(canvas, options.fps || 20);
   let field = null;
+  visualizerRegistry.get(id).releaseCache = () => {
+    if (field) { field.canvas.width = 1; field.canvas.height = 1; }
+    field = null;
+  };
 
   return pat.tag(id).onPaint((_, time, haps) => {
     if (!shouldPaint()) return;
@@ -946,19 +956,13 @@ registerWidget('_interference', (id, options = {}, pat) => {
       source.phase = Math.PI * 2 * (source.freq / fmin) * time * 1.25;
     }
 
+    const values = paintInterferenceValues(field, fw, fh, sources);
     const data = field.image.data;
     const vignette = field.vignette;
-    const norm = 1 / sources.length;
     let index = 0;
     for (let py = 0; py < fh; py++) {
       for (let px = 0; px < fw; px++) {
-        let sum = 0;
-        for (const source of sources) {
-          const dx = px - source.fx;
-          const dy = py - source.fy;
-          sum += Math.cos(Math.sqrt(dx * dx + dy * dy) * source.k - source.phase);
-        }
-        const value = sum * norm;
+        const value = values[index >> 2];
         const g = Math.abs(value) ** 0.8;
         const fade = vignette[index >> 2];
         if (value > 0) {

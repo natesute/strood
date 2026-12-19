@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --ink: #080b11;
   --panel: #0d1117;
   --panel-raised: #121823;
@@ -23,6 +24,7 @@ body {
   background: var(--ink);
   color: var(--text);
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -591,6 +593,9 @@ summary:focus-visible,
   opacity: 1;
 }
 .graph-edge-underpass-cutout { stroke-width: var(--graph-bridge-render-cutout-width); }
+/* Each masked edge costs the GPU an offscreen pass, and a zoom step repaints
+   every edge. Underpass cut-outs return when the zoom settles. */
+.graph-viewport.is-camera-zooming .graph-edge { mask: none; }
 #graph-view .graph-edge.graph-drag-edge { stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .graph-node {
   position: absolute;
@@ -1175,6 +1180,7 @@ kbd { border: 1px solid #4c5664; background: #0a0e14; color: #d7d9dc; padding: 2
 .song-action { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 4px 6px; font-size: 11px; }
 .song-action:hover { color: #fff; }
 .song-action.danger:hover { color: var(--danger); }
+.song-empty { padding: 24px 16px; color: var(--muted); line-height: 1.5; text-align: center; }
 .song-new { display: flex; gap: 7px; padding: 12px 14px; }
 
 /* App dialogs */
@@ -1254,6 +1260,12 @@ body.performance-mode .editor-panel .cm-content { font-size: clamp(14px, 1.35vw,
   .transport-actions { order: 2; flex-basis: 100%; }
   .transport-divider { display: none; }
   .control { flex: 1; padding-inline: 6px; }
+  .update-slot { width: 54px; flex-basis: 54px; }
+  .song-browser-header { flex-wrap: wrap; }
+  .song-search { order: 1; width: 100%; }
+  .song-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .song-actions { grid-column: 1 / -1; justify-content: flex-end; flex-wrap: wrap; }
+  .song-action { min-height: 32px; }
   .queue-status { display: none; }
   .master { min-width: 92px; gap: 4px; }
   .master .eyebrow { display: none; }

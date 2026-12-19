@@ -1,0 +1,24 @@
+{
+  "meter": {
+    "rms": 0.009556322618276292,
+    "peak": 0.02357674203813076,
+    "rmsDb": -40.394183940745265,
+    "peakDb": -32.55032416515605,
+    "compressionDb": -0.0001508496789028868,
+    "limiterDb": -0.00017735348956193775
+  },
+  "graph": {
+    "nodes": 34,
+    "visualisers": 5,
+    "sections": [
+      "Ignition",
+      "Fracture",
+      "Lattice",
+      "Vacuum",
+      "Overdrive",
+      "Afterimage"
+    ],
+    "diagnostic": null
+  },
+  "errors": []
+}

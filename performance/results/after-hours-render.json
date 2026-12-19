@@ -1,0 +1,162 @@
+{
+  "method": "Eight-bar offline sections with two bars of effect pre-roll and 2 ms boundary fades. Full single-pass export exceeded 180 seconds; short sections bound the scheduled audio graph. Export bypasses the app output compressor/limiter.",
+  "bpm": 134,
+  "bars": 56,
+  "seconds": 100.29850746268657,
+  "chunks": [
+    {
+      "start": 0,
+      "end": 8,
+      "result": {
+        "events": 304,
+        "byOrbit": {
+          "1": 30,
+          "2": 36,
+          "3": 80,
+          "4": 19,
+          "5": 37,
+          "6": 76,
+          "8": 26
+        },
+        "begin": 0,
+        "end": 8,
+        "seconds": 14.328367346938775,
+        "peakDb": -6.750132309124365,
+        "rmsDb": -24.232911434357106
+      },
+      "file": "performance/results/after-hours-part-0.wav"
+    },
+    {
+      "start": 8,
+      "end": 16,
+      "result": {
+        "events": 587,
+        "byOrbit": {
+          "1": 39,
+          "2": 72,
+          "3": 192,
+          "4": 38,
+          "5": 47,
+          "6": 188,
+          "8": 11
+        },
+        "begin": 6,
+        "end": 16,
+        "seconds": 17.910453514739228,
+        "peakDb": -6.948446806342846,
+        "rmsDb": -23.715601266740386
+      },
+      "file": "performance/results/after-hours-part-8.wav"
+    },
+    {
+      "start": 16,
+      "end": 24,
+      "result": {
+        "events": 586,
+        "byOrbit": {
+          "1": 42,
+          "2": 60,
+          "3": 200,
+          "4": 48,
+          "5": 48,
+          "6": 188
+        },
+        "begin": 14,
+        "end": 24,
+        "seconds": 17.910453514739228,
+        "peakDb": -7.435092840637464,
+        "rmsDb": -23.209579235145085
+      },
+      "file": "performance/results/after-hours-part-16.wav"
+    },
+    {
+      "start": 24,
+      "end": 32,
+      "result": {
+        "events": 177,
+        "byOrbit": {
+          "1": 9,
+          "2": 12,
+          "3": 56,
+          "4": 10,
+          "5": 38,
+          "6": 36,
+          "7": 16
+        },
+        "begin": 22,
+        "end": 32,
+        "seconds": 17.910453514739228,
+        "peakDb": -7.671372226292585,
+        "rmsDb": -28.711850985209445
+      },
+      "file": "performance/results/after-hours-part-24.wav"
+    },
+    {
+      "start": 32,
+      "end": 40,
+      "result": {
+        "events": 512,
+        "byOrbit": {
+          "1": 30,
+          "2": 52,
+          "3": 152,
+          "4": 21,
+          "5": 66,
+          "6": 152,
+          "7": 12,
+          "8": 27
+        },
+        "begin": 30,
+        "end": 40,
+        "seconds": 17.910453514739228,
+        "peakDb": -7.159761218784507,
+        "rmsDb": -25.006210001184662
+      },
+      "file": "performance/results/after-hours-part-32.wav"
+    },
+    {
+      "start": 40,
+      "end": 48,
+      "result": {
+        "events": 638,
+        "byOrbit": {
+          "1": 41,
+          "2": 60,
+          "3": 200,
+          "4": 53,
+          "5": 96,
+          "6": 188
+        },
+        "begin": 38,
+        "end": 48,
+        "seconds": 17.910453514739228,
+        "peakDb": -7.214227840994721,
+        "rmsDb": -23.130506415762746
+      },
+      "file": "performance/results/after-hours-part-40.wav"
+    },
+    {
+      "start": 48,
+      "end": 56,
+      "result": {
+        "events": 444,
+        "byOrbit": {
+          "1": 37,
+          "2": 42,
+          "3": 132,
+          "4": 46,
+          "5": 67,
+          "6": 112,
+          "7": 8
+        },
+        "begin": 46,
+        "end": 56,
+        "seconds": 17.910453514739228,
+        "peakDb": -6.630130681938246,
+        "rmsDb": -23.661490586305124
+      },
+      "file": "performance/results/after-hours-part-48.wav"
+    }
+  ],
+  "errors": []
+}

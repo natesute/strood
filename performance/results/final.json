@@ -1,0 +1,730 @@
+[
+  {
+    "trial": 0,
+    "mode": "code-playing",
+    "seconds": 8.180543000024045,
+    "taskMs": 1255.2489999999998,
+    "scriptMs": 333.919,
+    "layoutMs": 28.782999999999998,
+    "styleMs": 51.17600000000001,
+    "heapMB": 28.992336,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 7004
+      },
+      {
+        "name": "(program) :0",
+        "ms": 785
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:965",
+        "ms": 40
+      },
+      {
+        "name": "syncCanvasSize /main.js?t=1788573833017:1235",
+        "ms": 31
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 18
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 17
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:920",
+        "ms": 14
+      },
+      {
+        "name": "s2 /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:5981",
+        "ms": 11
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4009",
+        "ms": 10
+      },
+      {
+        "name": "drawRipples /main.js?t=1788573833017:1342",
+        "ms": 10
+      },
+      {
+        "name": "batchRipplesByStyle /main.js?t=1788573833017:1279",
+        "ms": 9
+      },
+      {
+        "name": "Tn /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4185",
+        "ms": 9
+      },
+      {
+        "name": "(anonymous) /visualizers.js?t=1788573207943:1104",
+        "ms": 7
+      },
+      {
+        "name": "floor /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:1482",
+        "ms": 7
+      },
+      {
+        "name": "get spanCycles /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4012",
+        "ms": 7
+      },
+      {
+        "name": "valueOf /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:1532",
+        "ms": 7
+      },
+      {
+        "name": "filterMusicalLocations /main.js?t=1788573833017:1450",
+        "ms": 7
+      },
+      {
+        "name": "strokeRippleBatches /main.js?t=1788573833017:1315",
+        "ms": 7
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "graph-playing",
+    "seconds": 8.12233099999139,
+    "taskMs": 3215.956,
+    "scriptMs": 630.537,
+    "layoutMs": 21.640999999999995,
+    "styleMs": 47.587999999999994,
+    "heapMB": 29.291376,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 4944
+      },
+      {
+        "name": "(program) :0",
+        "ms": 2490
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 139
+      },
+      {
+        "name": "stampGlyph /src/cloud-raster.js?t=1788573207939:15",
+        "ms": 65
+      },
+      {
+        "name": "renderTile /src/graph-background.js?t=1788573207939:287",
+        "ms": 47
+      },
+      {
+        "name": "Ue2 /node_modules/.vite/deps/@strudel_webaudio.js?v=f75b4e04:470",
+        "ms": 45
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:965",
+        "ms": 36
+      },
+      {
+        "name": "(anonymous) /visualizers.js?t=1788573207943:900",
+        "ms": 30
+      },
+      {
+        "name": "noise3 /src/graph-background.js?t=1788573207939:128",
+        "ms": 26
+      },
+      {
+        "name": "putImageData :0",
+        "ms": 19
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:920",
+        "ms": 18
+      },
+      {
+        "name": "fbm3 /src/graph-background.js?t=1788573207939:155",
+        "ms": 16
+      },
+      {
+        "name": "paintInterferenceValues /src/interference-field.js?t=1788573207941:37",
+        "ms": 13
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 11
+      },
+      {
+        "name": "s2 /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:5981",
+        "ms": 11
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4009",
+        "ms": 8
+      },
+      {
+        "name": "glyphColor /src/graph-background.js?t=1788573207939:269",
+        "ms": 7
+      },
+      {
+        "name": "gcd /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:1153",
+        "ms": 7
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "graph-stopped",
+    "seconds": 8.146589000010863,
+    "taskMs": 2300.0250000000005,
+    "scriptMs": 209.1669999999999,
+    "layoutMs": 0,
+    "styleMs": 0,
+    "heapMB": 34.342548,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 5866
+      },
+      {
+        "name": "(program) :0",
+        "ms": 2033
+      },
+      {
+        "name": "stampGlyph /src/cloud-raster.js?t=1788573207939:15",
+        "ms": 60
+      },
+      {
+        "name": "fbm3 /src/graph-background.js?t=1788573207939:155",
+        "ms": 57
+      },
+      {
+        "name": "renderTile /src/graph-background.js?t=1788573207939:287",
+        "ms": 30
+      },
+      {
+        "name": "noise3 /src/graph-background.js?t=1788573207939:128",
+        "ms": 28
+      },
+      {
+        "name": "putImageData :0",
+        "ms": 14
+      },
+      {
+        "name": "requestAnimationFrame :0",
+        "ms": 6
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 5
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 5
+      },
+      {
+        "name": "frame /src/graph-background.js?t=1788573207939:466",
+        "ms": 4
+      },
+      {
+        "name": "fillRect :0",
+        "ms": 4
+      },
+      {
+        "name": "mixAngle /src/graph-background.js?t=1788573207939:192",
+        "ms": 3
+      },
+      {
+        "name": "tileCoversCamera /src/graph-background.js?t=1788573207939:451",
+        "ms": 1
+      },
+      {
+        "name": "send :0",
+        "ms": 1
+      },
+      {
+        "name": "glyphColor /src/graph-background.js?t=1788573207939:269",
+        "ms": 1
+      },
+      {
+        "name": "ht /node_modules/.vite/deps/chunk-ACG2ENCR.js?v=f75b4e04:94",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "code-playing",
+    "seconds": 8.233593999990262,
+    "taskMs": 1648.6380000000001,
+    "scriptMs": 456.37500000000006,
+    "layoutMs": 36.597,
+    "styleMs": 75.715,
+    "heapMB": 19.07486,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 6889
+      },
+      {
+        "name": "(program) :0",
+        "ms": 875
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 41
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 30
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:965",
+        "ms": 29
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4009",
+        "ms": 23
+      },
+      {
+        "name": "syncCanvasSize /main.js?t=1788573833017:1235",
+        "ms": 21
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:920",
+        "ms": 18
+      },
+      {
+        "name": "floor /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:1482",
+        "ms": 14
+      },
+      {
+        "name": "stroke :0",
+        "ms": 11
+      },
+      {
+        "name": "(anonymous) /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4282",
+        "ms": 11
+      },
+      {
+        "name": "batchRipplesByStyle /main.js?t=1788573833017:1279",
+        "ms": 9
+      },
+      {
+        "name": "s2 /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4353",
+        "ms": 8
+      },
+      {
+        "name": "drawRipples /main.js?t=1788573833017:1342",
+        "ms": 8
+      },
+      {
+        "name": "updateMasterMeter /main.js?t=1788573833017:1150",
+        "ms": 8
+      },
+      {
+        "name": "je /node_modules/.vite/deps/chunk-ACG2ENCR.js?v=f75b4e04:385",
+        "ms": 7
+      },
+      {
+        "name": "removeChild :0",
+        "ms": 7
+      },
+      {
+        "name": "clearRect :0",
+        "ms": 7
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "graph-playing",
+    "seconds": 8.100531999982195,
+    "taskMs": 2877.9120000000003,
+    "scriptMs": 566.98,
+    "layoutMs": 18.071000000000005,
+    "styleMs": 36.22700000000001,
+    "heapMB": 33.666352,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 5235
+      },
+      {
+        "name": "(program) :0",
+        "ms": 2271
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 144
+      },
+      {
+        "name": "stampGlyph /src/cloud-raster.js?t=1788573207939:15",
+        "ms": 50
+      },
+      {
+        "name": "(anonymous) /visualizers.js?t=1788573207943:900",
+        "ms": 40
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:965",
+        "ms": 34
+      },
+      {
+        "name": "fbm3 /src/graph-background.js?t=1788573207939:155",
+        "ms": 34
+      },
+      {
+        "name": "renderTile /src/graph-background.js?t=1788573207939:287",
+        "ms": 27
+      },
+      {
+        "name": "Ue2 /node_modules/.vite/deps/@strudel_webaudio.js?v=f75b4e04:470",
+        "ms": 24
+      },
+      {
+        "name": "noise3 /src/graph-background.js?t=1788573207939:128",
+        "ms": 23
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:920",
+        "ms": 19
+      },
+      {
+        "name": "putImageData :0",
+        "ms": 12
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4009",
+        "ms": 11
+      },
+      {
+        "name": "floor /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:1482",
+        "ms": 9
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 7
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 6
+      },
+      {
+        "name": "(anonymous) /visualizers.js?t=1788573207943:1104",
+        "ms": 6
+      },
+      {
+        "name": "stroke :0",
+        "ms": 5
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "graph-stopped",
+    "seconds": 8.166249000001699,
+    "taskMs": 2631.736999999999,
+    "scriptMs": 359.683,
+    "layoutMs": 0,
+    "styleMs": 0,
+    "heapMB": 21.223148,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 5600
+      },
+      {
+        "name": "(program) :0",
+        "ms": 2149
+      },
+      {
+        "name": "renderTile /src/graph-background.js?t=1788573207939:287",
+        "ms": 77
+      },
+      {
+        "name": "fbm3 /src/graph-background.js?t=1788573207939:155",
+        "ms": 66
+      },
+      {
+        "name": "stampGlyph /src/cloud-raster.js?t=1788573207939:15",
+        "ms": 54
+      },
+      {
+        "name": "noise3 /src/graph-background.js?t=1788573207939:128",
+        "ms": 47
+      },
+      {
+        "name": "putImageData :0",
+        "ms": 44
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 24
+      },
+      {
+        "name": "frame /src/graph-background.js?t=1788573207939:466",
+        "ms": 11
+      },
+      {
+        "name": "sprite /src/graph-background.js?t=1788573207939:245",
+        "ms": 10
+      },
+      {
+        "name": "send :0",
+        "ms": 6
+      },
+      {
+        "name": "glyphColor /src/graph-background.js?t=1788573207939:269",
+        "ms": 5
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 3
+      },
+      {
+        "name": "mixAngle /src/graph-background.js?t=1788573207939:192",
+        "ms": 2
+      },
+      {
+        "name": "requestAnimationFrame :0",
+        "ms": 1
+      },
+      {
+        "name": "tileCoversCamera /src/graph-background.js?t=1788573207939:451",
+        "ms": 1
+      },
+      {
+        "name": "compose /src/graph-background.js?t=1788573207939:383",
+        "ms": 1
+      },
+      {
+        "name": "shouldAnimate /src/graph-background.js?t=1788573207939:241",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "mode": "code-playing",
+    "seconds": 8.233895999990636,
+    "taskMs": 1859.2000000000003,
+    "scriptMs": 562.0860000000001,
+    "layoutMs": 45.40200000000001,
+    "styleMs": 84.37400000000001,
+    "heapMB": 22.187668,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 6793
+      },
+      {
+        "name": "(program) :0",
+        "ms": 885
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:965",
+        "ms": 45
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 32
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4009",
+        "ms": 32
+      },
+      {
+        "name": "syncCanvasSize /main.js?t=1788573833017:1235",
+        "ms": 29
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 28
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:920",
+        "ms": 19
+      },
+      {
+        "name": "drawRipples /main.js?t=1788573833017:1342",
+        "ms": 18
+      },
+      {
+        "name": "s2 /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4353",
+        "ms": 12
+      },
+      {
+        "name": "ie /node_modules/.vite/deps/chunk-ACG2ENCR.js?v=f75b4e04:1418",
+        "ms": 12
+      },
+      {
+        "name": "e /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:5052",
+        "ms": 12
+      },
+      {
+        "name": "Tn /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4185",
+        "ms": 12
+      },
+      {
+        "name": "Fraction.wholeCycle /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:3941",
+        "ms": 12
+      },
+      {
+        "name": "visiblePixelRange /node_modules/.vite/deps/chunk-LAZS4JSW.js?v=f75b4e04:5797",
+        "ms": 10
+      },
+      {
+        "name": "(anonymous) /visualizers.js?t=1788573207943:1104",
+        "ms": 10
+      },
+      {
+        "name": "s2 /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:5981",
+        "ms": 9
+      },
+      {
+        "name": "floor /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:1482",
+        "ms": 8
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "mode": "graph-playing",
+    "seconds": 12.340566999977455,
+    "taskMs": 6662.146,
+    "scriptMs": 1738.3780000000002,
+    "layoutMs": 65.20600000000002,
+    "styleMs": 157.344,
+    "heapMB": 29.274904,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 6394
+      },
+      {
+        "name": "(program) :0",
+        "ms": 3450
+      },
+      {
+        "name": "(anonymous) /visualizers.js?t=1788573207943:1104",
+        "ms": 286
+      },
+      {
+        "name": "Ue2 /node_modules/.vite/deps/@strudel_webaudio.js?v=f75b4e04:470",
+        "ms": 187
+      },
+      {
+        "name": "E2 /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:3648",
+        "ms": 154
+      },
+      {
+        "name": "fbm3 /src/graph-background.js?t=1788573207939:155",
+        "ms": 144
+      },
+      {
+        "name": "noise3 /src/graph-background.js?t=1788573207939:128",
+        "ms": 119
+      },
+      {
+        "name": "floor /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:1482",
+        "ms": 110
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 100
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 79
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:920",
+        "ms": 65
+      },
+      {
+        "name": "renderTile /src/graph-background.js?t=1788573207939:287",
+        "ms": 47
+      },
+      {
+        "name": "(anonymous) /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4572",
+        "ms": 40
+      },
+      {
+        "name": "(anonymous) /visualizers.js?t=1788573207943:900",
+        "ms": 40
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:965",
+        "ms": 38
+      },
+      {
+        "name": "putImageData :0",
+        "ms": 34
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-6LA4IDTT.js?v=f75b4e04:4009",
+        "ms": 33
+      },
+      {
+        "name": "createGain :0",
+        "ms": 31
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "mode": "graph-stopped",
+    "seconds": 8.878747000009753,
+    "taskMs": 4299.974000000001,
+    "scriptMs": 1074.175,
+    "layoutMs": 0,
+    "styleMs": 0,
+    "heapMB": 31.309544,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 5143
+      },
+      {
+        "name": "(program) :0",
+        "ms": 2131
+      },
+      {
+        "name": "fbm3 /src/graph-background.js?t=1788573207939:155",
+        "ms": 661
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 292
+      },
+      {
+        "name": "noise3 /src/graph-background.js?t=1788573207939:128",
+        "ms": 159
+      },
+      {
+        "name": "renderTile /src/graph-background.js?t=1788573207939:287",
+        "ms": 110
+      },
+      {
+        "name": "stampGlyph /src/cloud-raster.js?t=1788573207939:15",
+        "ms": 57
+      },
+      {
+        "name": "putImageData :0",
+        "ms": 34
+      },
+      {
+        "name": "frame /src/graph-background.js?t=1788573207939:466",
+        "ms": 23
+      },
+      {
+        "name": "mixAngle /src/graph-background.js?t=1788573207939:192",
+        "ms": 13
+      },
+      {
+        "name": "requestAnimationFrame :0",
+        "ms": 8
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 2
+      }
+    ]
+  }
+]

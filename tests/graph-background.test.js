@@ -19,6 +19,9 @@ describe('background modes', () => {
     const contexts = [];
     const createContext = () => ({
       clearRect: vi.fn(),
+      createImageData: (width, height) => ({ width, height, data: new Uint8ClampedArray(width * height * 4) }),
+      getImageData: (x, y, width, height) => ({ data: new Uint8ClampedArray(width * height * 4) }),
+      putImageData: vi.fn(),
       createLinearGradient: () => ({ addColorStop: vi.fn() }),
       drawImage: vi.fn(),
       fillRect: vi.fn(),
@@ -58,12 +61,12 @@ describe('background modes', () => {
     background.setMode('sky');
     background.setActive(true);
     const drawsBeforeMove = contexts[0].drawImage.mock.calls.length;
-    const tilePaintsBeforeMove = contexts[1].clearRect.mock.calls.length;
+    const tilePaintsBeforeMove = contexts[1].putImageData.mock.calls.length;
 
     background.setCamera(8, 6, 1);
 
     expect(contexts[0].drawImage).toHaveBeenCalledTimes(drawsBeforeMove + 1);
-    expect(contexts[1].clearRect).toHaveBeenCalledTimes(tilePaintsBeforeMove);
+    expect(contexts[1].putImageData).toHaveBeenCalledTimes(tilePaintsBeforeMove);
     background.destroy();
   });
 
@@ -71,6 +74,9 @@ describe('background modes', () => {
     const contexts = [];
     const createContext = () => ({
       clearRect: vi.fn(),
+      createImageData: (width, height) => ({ width, height, data: new Uint8ClampedArray(width * height * 4) }),
+      getImageData: (x, y, width, height) => ({ data: new Uint8ClampedArray(width * height * 4) }),
+      putImageData: vi.fn(),
       createLinearGradient: () => ({ addColorStop: vi.fn() }),
       drawImage: vi.fn(),
       fillRect: vi.fn(),
@@ -115,7 +121,7 @@ describe('background modes', () => {
     const viewport = { clientWidth: 80, clientHeight: 60, prepend: vi.fn() };
     const background = createGraphBackground({ viewport });
     background.setMode('sky');
-    const tilePaints = contexts[1].clearRect.mock.calls.length;
+    const tilePaints = contexts[1].putImageData.mock.calls.length;
     const composites = contexts[0].fillRect.mock.calls.length;
     background.setActive(true);
 
@@ -127,10 +133,10 @@ describe('background modes', () => {
 
     expect(contexts[0].fillRect.mock.calls.length).toBeGreaterThan(composites);
     expect(secondDriftX).toBeLessThan(firstDriftX);
-    expect(contexts[1].clearRect).toHaveBeenCalledTimes(tilePaints);
+    expect(contexts[1].putImageData).toHaveBeenCalledTimes(tilePaints);
 
     nextFrame(429);
-    expect(contexts[1].clearRect).toHaveBeenCalledTimes(tilePaints + 1);
+    expect(contexts[1].putImageData).toHaveBeenCalledTimes(tilePaints + 1);
     background.destroy();
   });
 
@@ -138,6 +144,9 @@ describe('background modes', () => {
     const contexts = [];
     const createContext = () => ({
       clearRect: vi.fn(),
+      createImageData: (width, height) => ({ width, height, data: new Uint8ClampedArray(width * height * 4) }),
+      getImageData: (x, y, width, height) => ({ data: new Uint8ClampedArray(width * height * 4) }),
+      putImageData: vi.fn(),
       createLinearGradient: () => ({ addColorStop: vi.fn() }),
       drawImage: vi.fn(),
       fillRect: vi.fn(),

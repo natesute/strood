@@ -1,0 +1,93 @@
+[
+  {
+    "song": "after hours",
+    "consoleCounts": {},
+    "longTasks": [
+      {
+        "phase": "load",
+        "ms": 257,
+        "at": 494
+      },
+      {
+        "phase": "to-graph",
+        "ms": 66,
+        "at": 13041
+      }
+    ],
+    "frameGaps": [
+      {
+        "phase": "load",
+        "ms": 283
+      },
+      {
+        "phase": "to-graph",
+        "ms": 83
+      }
+    ],
+    "capacity": [],
+    "capacityError": "TypeError: Cannot read properties of undefined (reading 'addEventListener')",
+    "contextCount": 1,
+    "contextArgs": [
+      {
+        "latencyHint": "playback"
+      }
+    ],
+    "baseLatency": 0.023219954648526078,
+    "outputLatency": 0.07200000000000001,
+    "sampleRate": 44100
+  },
+  {
+    "song": "kids v2 - mgmt",
+    "consoleCounts": {},
+    "longTasks": [
+      {
+        "phase": "load",
+        "ms": 69,
+        "at": 365
+      },
+      {
+        "phase": "start",
+        "ms": 59,
+        "at": 3589
+      },
+      {
+        "phase": "to-graph",
+        "ms": 120,
+        "at": 13497
+      }
+    ],
+    "frameGaps": [
+      {
+        "phase": "load",
+        "ms": 67
+      },
+      {
+        "phase": "start",
+        "ms": 50
+      },
+      {
+        "phase": "to-graph",
+        "ms": 133
+      },
+      {
+        "phase": "graph-playing",
+        "ms": 50
+      },
+      {
+        "phase": "graph-playing",
+        "ms": 50
+      }
+    ],
+    "capacity": [],
+    "capacityError": "TypeError: Cannot read properties of undefined (reading 'addEventListener')",
+    "contextCount": 1,
+    "contextArgs": [
+      {
+        "latencyHint": "playback"
+      }
+    ],
+    "baseLatency": 0.023219954648526078,
+    "outputLatency": 0.07200000000000001,
+    "sampleRate": 44100
+  }
+]

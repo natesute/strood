@@ -1,0 +1,129 @@
+// GLASS ENGINE
+// Original Strood study, inspired by the fractured motion of Autechre's Gantz Graf.
+// 142 BPM. Six scenes, 72 bars, about 2:02 before the loop folds back.
+// Everything is synthesised locally. No samples or downloads.
+// In Graph, cue a scene or loop Lattice, then push shardsMix or change fm/fmh.
+setcpm(142/4)
+
+const arrangement = [
+  { section: 'Ignition', cycles: 8 },
+  { section: 'Fracture', cycles: 16 },
+  { section: 'Lattice', cycles: 16 },
+  { section: 'Vacuum', cycles: 8 },
+  { section: 'Overdrive', cycles: 16 },
+  { section: 'Afterimage', cycles: 8 },
+]
+
+const master = .48
+const solo = 'all'
+const kickMix = { gain: 1, pan: .5, mute: false }
+const subMix = { gain: .85, pan: .5, mute: false }
+const shardsMix = { gain: .56, pan: null, mute: false }
+const metalMix = { gain: .48, pan: null, mute: false }
+const dustMix = { gain: .42, pan: null, mute: false }
+const glassMix = { gain: .55, pan: null, mute: false }
+const haloMix = { gain: .38, pan: null, mute: false }
+const track = (
+  name,
+  pattern,
+  { gain = 1, pan = null, mute = false } = {}
+) => {
+  const level = master * gain * (!mute && (solo === 'all' || solo === name) ? 1 : 0)
+  const balanced = pattern.mul({ gain: level })
+  return pan === null ? balanced : balanced.pan(pan)
+}
+
+// The downbeat stays legible while its satellites change shape.
+const kickSparse = note("d1 ~ ~ [~ d1]")
+const kickBroken = note("<[d1 ~ ~ d1 ~ ~ d1 ~] [d1 ~ ~ [d1 d1] ~ d1 ~ ~] [d1 ~ d1 ~ ~ ~ d1 ~] [d1 ~ ~ ~ d1 ~ [~ d1] d1]>")
+const kickDrive = note("<[d1 ~ d1 [~ d1] d1 ~ d1 ~] [d1 ~ [~ d1] ~ d1 [d1 d1] ~ d1]>")
+const kickSong = arrange(
+  [4, silence], [4, kickSparse], [16, kickBroken], [16, kickBroken],
+  [8, silence], [16, kickDrive], [4, kickSparse], [4, silence]
+)
+const kickVoice = kickSong.sound('sine').penv(30).pdecay(.045)
+  .attack(.001).decay(.19).sustain(0).release(.025).lpf(750).shape(.18).gain(1.1)
+  ._orbit({ size: 210 })
+// @track kick | Gravity
+kick$: track('kick', kickVoice.orbit(1).color('#ffb35c'), kickMix)
+
+// A single low centre of gravity, with a flat-second scrape at the turn.
+const subNotes = note("<[d1@2 ~ d2 ~ d1 ~ ~] [d1 ~ ~ [d2 d1] ~ ~ eb1 ~] [bb0@2 ~ f1 ~ ~ d1 ~] [c1 ~ c2 ~ ~ eb1 d1 ~]>")
+const subDrive = note("<[d1 ~ d2 d1 ~ f1 ~ eb1] [d1 d2 ~ d1 ~ ~ c1 eb1]>")
+const subSong = arrange(
+  [8, silence], [16, subNotes], [16, subNotes], [8, silence],
+  [16, subDrive], [4, subNotes], [4, silence]
+)
+const subVoice = subSong.sound('sine').attack(.005).decay(.23).sustain(.12)
+  .release(.05).lpf(210).shape(.22).gain(.82)
+  ._scope({ width: 460, height: 110 })
+// @track sub | Pressure
+sub$: track('sub', subVoice.orbit(2).color('#8bb8ff'), subMix)
+
+// Seven-step cells slide past the four-beat frame. Every fourth bar splinters.
+const shardNotes = note("d3 ~ ab3 eb4 ~ a3 d4").fast(2)
+const shardBroken = shardNotes.every(4, x => x.fast(2)).add(note("<0 0 -12 7>"))
+const shardDrive = note("<[d3 eb4 ~ ab3 d4 ~ a4 ~] [~ d4 ab3 [eb4 d5] ~ a3 ~ eb4]>").fast(2)
+const shardSong = arrange(
+  [4, shardNotes.slow(2)], [4, shardBroken], [16, shardBroken],
+  [16, shardBroken], [8, silence], [16, shardDrive], [4, shardNotes], [4, silence]
+)
+const shardVoice = shardSong.sound('sine').fm("<1.2 3.8 1.8 6>")
+  .fmh("<1 2.01 3.5 1.5>").attack(.002).decay("<.08 .14 .045 .1>")
+  .sustain(0).release(.025).hpf(260).lpf("<3200 1800 5200 2400>")
+  .pan("<.22 .78 .38 .64>").delay(".18:.113:.28").gain(.58)
+  ._phase({ size: 210 })
+// @track shards | Folded metal
+shards$: track('shards', shardVoice.orbit(3).color('#f78fd0'), shardsMix)
+
+// Snare-like impacts alternate with dry, inharmonic ricochets.
+const metalBeat = note("<[~ ~ d4 ~ ~ [ab4 d4] ~ ~] [~ ~ d4 ~ ~ ~ [eb5 d4] ~]>")
+const metalFill = note("<[~ d4 ~ [ab4 d4] ~ d4 ~ eb5] [d4 ~ [eb5 d4] ~ ~ ab4 d4 ~]>")
+const metalSong = arrange(
+  [8, silence], [16, metalBeat], [16, metalBeat.every(4, x => x.fast(2))],
+  [8, silence], [16, metalFill], [8, silence]
+)
+const metalVoice = metalSong.sound('triangle').fm(8).fmh(3.51)
+  .attack(.001).decay(.075).sustain(0).release(.018).hpf(950).lpf(7200)
+  .pan("<.7 .3>").delay(".1:.071:.2").gain(.45)
+// @track metal | Ricochet
+metal$: track('metal', metalVoice.orbit(4).color('#ff806b'), metalMix)
+
+// Quiet noise draws the gaps. The last subdivision occasionally triples.
+const dustBeat = s("<[white ~ white white ~ white ~ white] [white white ~ white ~ white white [white white white]]>")
+const dustThin = s("white ~ ~ ~ ~ white ~ ~")
+const dustSong = arrange(
+  [8, dustThin], [16, dustBeat], [16, dustBeat], [8, dustThin.slow(2)],
+  [16, dustBeat.fast(2)], [4, dustThin], [4, silence]
+)
+const dustVoice = dustSong.attack(.001).decay(.017).sustain(0).release(.008)
+  .hpf("<6000 8500 4500 7200>").pan("<.16 .84 .4 .6>").gain(.2)
+// @track dust | Static teeth
+dust$: track('dust', dustVoice.orbit(5).color('#77e4cf'), dustMix)
+
+// The clear motif arrives late, so the machinery briefly becomes a song.
+const glassNotes = note("<[d5 ~ a5 ~ eb6@2 ~ c6] [bb5 ~ f5 a5 ~ eb5 ~ d5] [d5 ~ a5 c6 ~ eb6 d6 ~] [g5@2 ~ f5 ~ eb5 d5@2]>")
+const glassFree = note("<d5 a5 eb6 c6 bb5 f5 eb5 d6>").slow(2)
+const glassSong = arrange(
+  [8, silence], [16, silence], [16, glassNotes], [8, glassFree],
+  [16, glassNotes.add(note("<0 12 0 0>"))], [8, glassFree]
+)
+const glassVoice = glassSong.sound('sine').fm(.65).fmh(2.001)
+  .attack(.003).decay(.75).sustain(0).release(.2).hpf(600).lpf(6500)
+  .pan("<.32 .68>").delay(".3:.211:.42").room(.35).size(3.4).gain(.4)
+  ._helix({ size: 210, turns: 3 })
+// @track glass | Suspended glass
+glass$: track('glass', glassVoice.orbit(6).color('#d5eaff'), glassMix)
+
+// Open fifths and a suspended flat second. The vacuum exposes the beating.
+const haloNotes = note("<[d3,a3,e4] [bb2,f3,c4] [eb3,bb3,f4] [c3,g3,d4]>").slow(4)
+const haloSong = arrange(
+  [8, haloNotes], [16, silence], [16, haloNotes], [8, haloNotes],
+  [16, haloNotes], [8, haloNotes]
+)
+const haloVoice = haloSong.sound('triangle').attack(.8).decay(.5).sustain(.6)
+  .release(1.4).lpf(1600).hpf(180).vib("3.1:.08").pan(.5)
+  .room(.55).size(4).gain(.24)
+  ._interference({ size: 240 })
+// @track halo | Memory of air
+halo$: track('halo', haloVoice.orbit(7).color('#baadff'), haloMix)

@@ -1,6 +1,6 @@
 export default [
   {
-    ignores: ['dist/**', 'test-results/**', 'public/**', 'songs/**', '.claude/**'],
+    ignores: ['dist/**', 'performance/reference/**', 'test-results/**', 'public/**', 'songs/**', '.claude/**'],
   },
   {
     files: ['**/*.js', '**/*.mjs'],

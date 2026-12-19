@@ -1,0 +1,15 @@
+{
+  "method": "Two-pass loudnorm; -12 LUFS, -1.2 dBTP, LRA 9. Final 1 second fade. Drop edit is bars 4-16, with a 250 ms end fade.",
+  "measurement": {
+    "input_i": "-24.39",
+    "input_tp": "-6.59",
+    "input_lra": "6.20",
+    "input_thresh": "-34.65",
+    "output_i": "-13.00",
+    "output_tp": "-1.20",
+    "output_lra": "2.60",
+    "output_thresh": "-23.10",
+    "normalization_type": "dynamic",
+    "target_offset": "1.00"
+  }
+}

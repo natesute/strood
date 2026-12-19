@@ -30,7 +30,7 @@ function prefixSuffixDiff(before, after) {
   return rows;
 }
 
-function completeLineDiff(before, after) {
+function middleLineDiff(before, after) {
   if (before.length * after.length > 1_500_000) return prefixSuffixDiff(before, after);
   const lengths = Array.from({ length: before.length + 1 }, () => new Uint32Array(after.length + 1));
   for (let oldIndex = before.length - 1; oldIndex >= 0; oldIndex -= 1) {
@@ -68,7 +68,31 @@ function completeLineDiff(before, after) {
   return rows;
 }
 
+// Only changed interiors need the quadratic LCS table. A one-line edit in
+// a thousand-line song now compares one line, with original numbering intact.
+function completeLineDiff(before, after) {
+  let prefix = 0;
+  while (prefix < before.length && prefix < after.length && before[prefix] === after[prefix]) prefix++;
+  let suffix = 0;
+  while (suffix < before.length - prefix && suffix < after.length - prefix
+    && before[before.length - suffix - 1] === after[after.length - suffix - 1]) suffix++;
+  const rows = [];
+  for (let index = 0; index < prefix; index++) {
+    rows.push({ type: 'same', text: before[index], oldLine: index + 1, newLine: index + 1 });
+  }
+  for (const row of middleLineDiff(before.slice(prefix, before.length - suffix), after.slice(prefix, after.length - suffix))) {
+    rows.push({ ...row, oldLine: row.oldLine === null ? null : row.oldLine + prefix, newLine: row.newLine === null ? null : row.newLine + prefix });
+  }
+  for (let index = suffix; index > 0; index--) {
+    const oldLine = before.length - index + 1;
+    const newLine = after.length - index + 1;
+    rows.push({ type: 'same', text: before[oldLine - 1], oldLine, newLine });
+  }
+  return rows;
+}
+
 export function diffLines(savedCode, currentCode, { context = 2 } = {}) {
+  if (savedCode === currentCode) return [];
   const rows = completeLineDiff(splitLines(savedCode), splitLines(currentCode));
   const visible = new Uint8Array(rows.length);
   let changes = 0;

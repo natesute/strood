@@ -42,3 +42,13 @@ describe('saved-song line differences', () => {
     expect(result.filter(({ type }) => type === 'same').map(({ oldLine }) => oldLine)).toEqual([700, 702]);
   });
 });
+
+it('preserves separate changes inside a large common prefix and suffix', () => {
+  const before = Array.from({ length: 2000 }, (_, i) => `line ${i}`);
+  const after = [...before];
+  after[998] = 'first';
+  after[1002] = 'second';
+  const changes = diffLines(before.join('\n'), after.join('\n'), { context: 0 });
+  expect(changes.filter(row => row.type === 'remove').map(row => row.oldLine)).toEqual([999, 1003]);
+  expect(changes.filter(row => row.type === 'add').map(row => row.newLine)).toEqual([999, 1003]);
+});

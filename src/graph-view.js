@@ -17,10 +17,10 @@ import {
   cycleBackgroundMode,
   resolveBackgroundMode,
 } from './graph-background.js';
+import { createEdgeRouteClient } from './edge-route-client.js';
 import {
   orthogonalPath,
   planOrthogonalBridges,
-  routeOrthogonalEdges,
 } from './orthogonal-router.js';
 import { parseSections, sectionAtCycle } from './song-metadata.js';
 import { createShiftLens } from './shift-lens.js';
@@ -236,6 +236,11 @@ export function createGraphViewController({
   let edgeLayoutSignature = '';
   let edgeRenderSignature = '';
   let edgeRoutes = [];
+  // Layout signature the current edgeRoutes were computed for, and the one a
+  // worker request is computing. Routing runs off the main thread.
+  let edgeRoutesSignature = null;
+  let pendingRouteSignature = null;
+  const edgeRouter = createEdgeRouteClient();
   let mirrorFrame = 0;
   let lastMirror = 0;
   let visibleVisualizerMirrors = [];
@@ -956,7 +961,7 @@ export function createGraphViewController({
 
   function settleGraphCamera() {
     cameraSettleTimer = 0;
-    viewport.classList.remove('is-camera-moving');
+    viewport.classList.remove('is-camera-moving', 'is-camera-zooming');
     applyGraphCamera();
     scheduleEdges();
   }
@@ -998,6 +1003,7 @@ export function createGraphViewController({
     targetCameraX = anchorX - (anchorX - targetCameraX) * ratio;
     targetCameraY = anchorY - (anchorY - targetCameraY) * ratio;
     zoomTargetScale = clampedScale;
+    viewport.classList.add('is-camera-zooming');
     scheduleGraphCamera();
   }
 
@@ -1129,6 +1135,7 @@ export function createGraphViewController({
     edgeLayoutSignature = '';
     edgeRenderSignature = '';
     edgeRoutes = [];
+    edgeRoutesSignature = null;
     resizeObserver?.disconnect();
     resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -1441,20 +1448,21 @@ export function createGraphViewController({
       bridgeCutoutOffset,
       bridgeInteractionPadding,
     });
-    const layoutChanged = layoutSignature !== edgeLayoutSignature
-      || edgeRoutes.length !== graph.edges.length;
+    if (layoutSignature !== edgeRoutesSignature) {
+      // The previous edges stay on screen until the worker answers.
+      requestEdgeRoutes(layoutSignature, rectangles, {
+        clearance: 12,
+        bounds,
+        minimumLaneSeparation,
+      });
+      if (layoutSignature !== edgeRoutesSignature) return;
+    }
+    const layoutChanged = layoutSignature !== edgeLayoutSignature;
     if (!rewire && !layoutChanged && renderSignature === edgeRenderSignature
       && edgeLayer.childElementCount) {
       paintActivity(lastActivations);
       paintArrangementProgress(performanceState.cycle);
       return;
-    }
-    if (layoutChanged) {
-      edgeRoutes = routeOrthogonalEdges(rectangles, graph.edges, {
-        clearance: 12,
-        bounds,
-        minimumLaneSeparation,
-      });
     }
     const routes = edgeRoutes;
     const {
@@ -1494,6 +1502,30 @@ export function createGraphViewController({
     edgeElementsById = indexEdgeElements();
     paintActivity(lastActivations);
     paintArrangementProgress(performanceState.cycle);
+  }
+
+  function requestEdgeRoutes(signature, rectangles, options) {
+    if (!graph.edges.length) {
+      edgeRouter.cancel();
+      pendingRouteSignature = null;
+      edgeRoutes = [];
+      edgeRoutesSignature = signature;
+      return;
+    }
+    if (pendingRouteSignature === signature) return;
+    pendingRouteSignature = signature;
+    edgeRouter.request({ rectangles, edges: graph.edges, options }, (routes) => {
+      pendingRouteSignature = null;
+      if (destroyed) return;
+      edgeRoutes = routes;
+      edgeRoutesSignature = signature;
+      // drawEdges recomputes the signature, so a layout that moved on while
+      // the worker was busy simply requests routes again.
+      drawEdges();
+    }, (error) => {
+      pendingRouteSignature = null;
+      throw error;
+    });
   }
 
   function scheduleEdges() {
@@ -1961,7 +1993,12 @@ export function createGraphViewController({
         const target = element.querySelector('canvas');
         if (!source || !target) continue;
         graphVisibleCanvases.add(source);
-        nextMirrors.push({ source, target });
+        const pixelRatio = Math.min((devicePixelRatio || 1) * surfaceScale, 1.5);
+        nextMirrors.push({
+          source, target,
+          bufferWidth: Math.max(1, Math.round(target.clientWidth * pixelRatio)),
+          bufferHeight: Math.max(1, Math.round(target.clientHeight * pixelRatio)),
+        });
       }
     }
     visibleVisualizerMirrors = nextMirrors;
@@ -1970,7 +2007,7 @@ export function createGraphViewController({
       mirrorFrame = 0;
       return;
     }
-    if (!mirrorFrame) {
+    if (!mirrorFrame && !document.hidden) {
       lastMirror = -Infinity;
       mirrorFrame = requestAnimationFrame(mirrorVisualizers);
     }
@@ -1978,27 +2015,31 @@ export function createGraphViewController({
 
   function mirrorVisualizers(time) {
     mirrorFrame = 0;
-    if (!active || !visualizersEnabled || !visibleVisualizerMirrors.length) return;
+    if (!active || document.hidden || !visualizersEnabled || !visibleVisualizerMirrors.length) return;
     if (time - lastMirror < 48) {
       mirrorFrame = requestAnimationFrame(mirrorVisualizers);
       return;
     }
     lastMirror = time;
-    for (const { source, target } of visibleVisualizerMirrors) {
-      const width = Math.max(1, Math.round(target.clientWidth * Math.min(devicePixelRatio || 1, 1.5)));
-      const height = Math.max(1, Math.round(target.clientHeight * Math.min(devicePixelRatio || 1, 1.5)));
+    for (const mirror of visibleVisualizerMirrors) {
+      const { source, target, bufferWidth: width, bufferHeight: height } = mirror;
       if (target.width !== width || target.height !== height) {
         target.width = width;
         target.height = height;
       }
-      const context = target.getContext('2d');
+      const revision = source.__stroodPaintRevision;
+      if (mirror.revision === revision && mirror.width === width && mirror.height === height) continue;
+      mirror.revision = revision;
+      mirror.width = width;
+      mirror.height = height;
+      const context = mirror.context ||= target.getContext('2d');
       context.clearRect(0, 0, width, height);
       const scale = Math.min(width / source.width, height / source.height);
       const drawWidth = source.width * scale;
       const drawHeight = source.height * scale;
       context.drawImage(source, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
     }
-    mirrorFrame = requestAnimationFrame(mirrorVisualizers);
+    if (performanceState.playing && !performanceState.paused) mirrorFrame = requestAnimationFrame(mirrorVisualizers);
   }
 
   function stopMirrors() {
@@ -2083,6 +2124,7 @@ export function createGraphViewController({
   viewport.addEventListener('gesturechange', handleGestureChange, { passive: false });
   viewport.addEventListener('gestureend', handleGestureEnd, { passive: false });
   document.addEventListener('strood:visualizer-canvas', refreshVisualizerMirrors);
+  document.addEventListener('visibilitychange', refreshVisualizerMirrors);
   document.addEventListener('strood:note-activity', handleNoteActivity);
   const handleViewportResize = () => {
     scheduleEdges();
@@ -2100,8 +2142,12 @@ export function createGraphViewController({
   return {
     setMode,
     setPerformanceState: (next) => {
+      const wasRunning = performanceState.playing && !performanceState.paused;
       performanceState = { ...performanceState, ...next };
-      if (active) renderPerformanceState();
+      if (active) {
+        renderPerformanceState();
+        if (!wasRunning && performanceState.playing && !performanceState.paused) refreshVisualizerMirrors();
+      }
     },
     refresh: () => active && render(),
     scheduleRefresh,
@@ -2114,6 +2160,7 @@ export function createGraphViewController({
       clearTimeout(refreshTimer);
       clearTimeout(edgeTimer);
       cancelAnimationFrame(edgeFrame);
+      edgeRouter.destroy();
       clearTimeout(cameraSettleTimer);
       cancelAnimationFrame(zoomFrame);
       cancelAnimationFrame(collisionSettleFrame);
@@ -2129,6 +2176,7 @@ export function createGraphViewController({
       relayoutButton.removeEventListener('click', handleRelayout);
       document.removeEventListener('pointerdown', handleDocumentPointerDown);
       document.removeEventListener('strood:visualizer-canvas', refreshVisualizerMirrors);
+      document.removeEventListener('visibilitychange', refreshVisualizerMirrors);
       root.removeEventListener('keydown', handleRootKeydown);
       visualizersToggle.removeEventListener('click', handleVisualizersToggle);
       viewport.removeEventListener('wheel', handleGraphWheel);

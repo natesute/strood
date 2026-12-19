@@ -1,0 +1,124 @@
+{
+  "meter": {
+    "rms": 0.128050182552526,
+    "peak": 0.2436784952878952,
+    "rmsDb": -17.852395961014007,
+    "peakDb": -12.263655915270766,
+    "compressionDb": -0.03446265682578087,
+    "limiterDb": -0.00020723437773995101
+  },
+  "graph": {
+    "nodes": 39,
+    "visualisers": 4,
+    "sections": [
+      "Hook",
+      "Lift",
+      "Drop",
+      "Air",
+      "Reload",
+      "Double drop",
+      "Last call"
+    ],
+    "diagnostic": null
+  },
+  "sections": [
+    {
+      "name": "Hook",
+      "start": 0,
+      "end": 4,
+      "events": 78,
+      "orbits": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Lift",
+      "start": 4,
+      "end": 8,
+      "events": 226,
+      "orbits": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "name": "Drop",
+      "start": 8,
+      "end": 24,
+      "events": 939,
+      "orbits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "name": "Air",
+      "start": 24,
+      "end": 32,
+      "events": 60,
+      "orbits": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "Reload",
+      "start": 32,
+      "end": 36,
+      "events": 234,
+      "orbits": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Double drop",
+      "start": 36,
+      "end": 52,
+      "events": 1023,
+      "orbits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "name": "Last call",
+      "start": 52,
+      "end": 56,
+      "events": 61,
+      "orbits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,453 @@
+[
+  {
+    "song": "after hours",
+    "consoleCounts": {
+      "skip query: too late": 7
+    },
+    "longTasks": [
+      {
+        "phase": "load",
+        "ms": 92,
+        "at": 326
+      },
+      {
+        "phase": "load",
+        "ms": 178,
+        "at": 436
+      },
+      {
+        "phase": "start",
+        "ms": 61,
+        "at": 3322
+      },
+      {
+        "phase": "to-graph",
+        "ms": 110,
+        "at": 13011
+      },
+      {
+        "phase": "to-graph",
+        "ms": 85,
+        "at": 13122
+      },
+      {
+        "phase": "to-graph",
+        "ms": 366,
+        "at": 13689
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 116,
+        "at": 22193
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 60,
+        "at": 22983
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 210,
+        "at": 24550
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 163,
+        "at": 25033
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 57,
+        "at": 25850
+      }
+    ],
+    "frameGaps": [
+      {
+        "phase": "load",
+        "ms": 117
+      },
+      {
+        "phase": "load",
+        "ms": 167
+      },
+      {
+        "phase": "to-graph",
+        "ms": 167
+      },
+      {
+        "phase": "to-graph",
+        "ms": 467
+      },
+      {
+        "phase": "to-graph",
+        "ms": 383
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 333
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 83
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 100
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 100
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 183
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 133
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 83
+      }
+    ],
+    "capacity": [],
+    "capacityError": "TypeError: Cannot read properties of undefined (reading 'addEventListener')",
+    "contextCount": 1,
+    "contextArgs": [],
+    "baseLatency": 0.005804988662131519,
+    "outputLatency": 0.032,
+    "sampleRate": 44100
+  },
+  {
+    "song": "kids v2 - mgmt",
+    "consoleCounts": {
+      "skip query: too late": 35
+    },
+    "longTasks": [
+      {
+        "phase": "load",
+        "ms": 72,
+        "at": 817
+      },
+      {
+        "phase": "start",
+        "ms": 71,
+        "at": 4063
+      },
+      {
+        "phase": "to-graph",
+        "ms": 139,
+        "at": 13982
+      },
+      {
+        "phase": "to-graph",
+        "ms": 62,
+        "at": 14122
+      },
+      {
+        "phase": "to-graph",
+        "ms": 773,
+        "at": 14281
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 145,
+        "at": 22760
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 162,
+        "at": 24024
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 143,
+        "at": 24478
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 211,
+        "at": 24864
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 257,
+        "at": 25297
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 203,
+        "at": 26591
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 237,
+        "at": 26984
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 314,
+        "at": 27494
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 179,
+        "at": 27914
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 96,
+        "at": 28369
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 111,
+        "at": 28822
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 407,
+        "at": 29727
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 150,
+        "at": 30562
+      }
+    ],
+    "frameGaps": [
+      {
+        "phase": "load",
+        "ms": 100
+      },
+      {
+        "phase": "to-graph",
+        "ms": 167
+      },
+      {
+        "phase": "to-graph",
+        "ms": 800
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 367
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 133
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 267
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 167
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 83
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 483
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 167
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 83
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 150
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 117
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 183
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 50
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 100
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 233
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 50
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 83
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 83
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 50
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 100
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 50
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 100
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 117
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 50
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 200
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 233
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 167
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 317
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 50
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 150
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 67
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 167
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 100
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 183
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 133
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 100
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 267
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 83
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 317
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 417
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 317
+      },
+      {
+        "phase": "graph-zoom-pan",
+        "ms": 150
+      }
+    ],
+    "capacity": [],
+    "capacityError": "TypeError: Cannot read properties of undefined (reading 'addEventListener')",
+    "contextCount": 1,
+    "contextArgs": [],
+    "baseLatency": 0.005804988662131519,
+    "outputLatency": 0.032,
+    "sampleRate": 44100
+  }
+]
