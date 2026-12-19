@@ -48,6 +48,8 @@ test('offers a source-backed graph as an alternative editor view', async ({ page
   await expect(graph.locator('.graph-notes-node').first()).toBeVisible();
   await expect(graph.locator('.graph-pattern-activity')).toHaveCount(0);
   await expect(graph.locator('.graph-visualizer-node').first()).toBeVisible();
+  // Edges are routed in a worker and arrive after the nodes.
+  await expect(graph.locator('.graph-edge[data-edge-id]').first()).toBeAttached();
   const graphOwnership = await graph.evaluate((root) => {
     const tracks = [...root.querySelectorAll('.graph-track-node')];
     const visualEdges = [...root.querySelectorAll('.graph-visual-edge')];
@@ -125,8 +127,8 @@ test('offers a source-backed graph as an alternative editor view', async ({ page
     });
   })).toBe(true);
 
-  await page.clock.install();
-  await page.clock.pauseAt(new Date());
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
   const liveStatePromise = graph.evaluate(async (root) => {
     const noteNode = root.querySelector('.graph-notes-node');
     const noteTokens = [...noteNode.querySelectorAll('.graph-source-token')];
@@ -2454,8 +2456,11 @@ test('turns the source into a playback-linked executable score', async ({ page }
   }))).toEqual({ position: 'relative', ratioPreserved: true, followsCompletedExpression: true });
 
   const scroller = page.locator('.cm-scroller');
-  await scroller.evaluate((element) => {
-    element.scrollTop = Math.floor((element.scrollHeight - element.clientHeight) * 0.45);
+  await scroller.evaluate(async (element) => {
+    const { EditorView } = await import('/node_modules/.vite/deps/@codemirror_view.js');
+    const view = EditorView.findFromDOM(element);
+    const position = view.state.doc.toString().indexOf('const vocalNotes');
+    element.scrollTop = view.lineBlockAt(position).top;
   });
   await page.waitForTimeout(250);
   await expect.poll(async () => {
@@ -2575,4 +2580,67 @@ test('re-layouts the graph, discarding saved node positions', async ({ page }) =
   });
   expect(spans.songToPhrase).toBeLessThan(spans.width / 3);
   expect(spans.voiceToSong).toBeLessThan(spans.width / 3);
+});
+
+
+test('keeps the song library readable on a narrow screen and explains empty searches', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Saved songs' });
+  const search = page.getByRole('searchbox', { name: 'Filter saved songs' });
+  await expect(search).toBeFocused();
+  expect(await dialog.locator('.song-panel').evaluate((panel) => panel.scrollWidth <= panel.clientWidth)).toBe(true);
+  await search.fill('no song matches this search');
+  await expect(dialog.getByRole('status')).toHaveText('No songs match your search.');
+  await search.fill('');
+  await expect(dialog.locator('.song-row').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open', exact: true })).toBeFocused();
+});
+
+test('closing a loading song browser does not steal focus when its request finishes', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('textbox', { name: 'Song code', exact: true })).toBeVisible();
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  await page.route('**/api/songs', async (route) => {
+    await gate;
+    await route.fulfill({ json: [] });
+  });
+  await page.getByRole('button', { name: 'Open', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Loading songs' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  release();
+  await expect(page.getByRole('dialog', { name: 'Saved songs' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open', exact: true })).toBeFocused();
+});
+
+test('stops copying frozen graph visualisers and resumes them with playback', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.mirrorCopies = 0;
+    const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function (...args) {
+      if (this.canvas.classList.contains('graph-visualizer-canvas')) window.mirrorCopies++;
+      return drawImage.apply(this, args);
+    };
+  });
+  await page.route('**/api/songs/ms%20jackson', route => route.fulfill({
+    body: 'setcpm(120/4)\nconst chord = note("[c3,e3,g3]").sound("sine").gain(.1)._interference({size:180})\npad$: chord',
+    contentType: 'text/plain',
+  }));
+  await page.goto('/');
+  await expect(page.getByRole('textbox', { name: 'Song code', exact: true })).toContainText('const chord');
+  await page.getByRole('button', { name: 'Graph', exact: true }).click();
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.mirrorCopies)).toBeGreaterThan(3);
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
+  await page.waitForTimeout(200);
+  const stopped = await page.evaluate(() => window.mirrorCopies);
+  await page.waitForTimeout(350);
+  expect(await page.evaluate(() => window.mirrorCopies)).toBe(stopped);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.mirrorCopies)).toBeGreaterThan(stopped + 3);
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
 });

@@ -1,3 +1,5 @@
+import { hslToRgb, stampGlyph } from './cloud-raster.js';
+
 /*
  * Animated ASCII-art backgrounds for the song graph.
  *
@@ -211,6 +213,14 @@ export function createGraphBackground({ viewport }) {
   };
   const { fbm3 } = createNoise();
   const sprites = new Map();
+  const glyphSources = new Map();
+  let maskCanvas = null;
+  let maskContext = null;
+  const colors = new Map();
+  let raster = null;
+  let glyphWidth = 0;
+  let glyphHeight = 0;
+  let glyphScale = 0;
   let tileCells = 0;
 
   let mode = BACKGROUND_MODES[0];
@@ -235,28 +245,61 @@ export function createGraphBackground({ viewport }) {
     return !destroyed && active && mode.id !== 'off' && !mode.image && !document.hidden;
   }
 
-  function sprite(charIndex, hue, sat, light) {
+  // Glyph surfaces stay on the CPU (willReadFrequently). A zoom step rebuilds
+  // every mask, and reading a GPU-backed canvas back stalls the main thread
+  // for several milliseconds per glyph, which starves the audio scheduler.
+  function glyphSource(charIndex) {
+    let source = glyphSources.get(charIndex);
+    if (source) return source;
+    source = document.createElement('canvas');
+    source.width = Math.round(CELL_W * dpr * SPRITE_OVERSAMPLE);
+    source.height = Math.round(CELL_H * dpr * SPRITE_OVERSAMPLE);
+    const glyph = source.getContext('2d', { willReadFrequently: true });
+    glyph.font = `${FONT_SIZE * dpr * SPRITE_OVERSAMPLE}px ${FONT_STACK}`;
+    glyph.textAlign = 'center';
+    glyph.textBaseline = 'middle';
+    glyph.fillStyle = '#ffffff';
+    glyph.fillText(CHARS[charIndex], source.width / 2, source.height / 2 + dpr * 0.5);
+    glyphSources.set(charIndex, source);
+    return source;
+  }
+
+  function clearGlyphs() {
+    glyphSources.clear();
+    sprites.clear();
+  }
+
+  function sprite(charIndex) {
+    let cached = sprites.get(charIndex);
+    if (cached) return cached;
+    if (!maskCanvas) {
+      maskCanvas = document.createElement('canvas');
+      maskContext = maskCanvas.getContext('2d', { willReadFrequently: true });
+    }
+    if (maskCanvas.width !== glyphWidth || maskCanvas.height !== glyphHeight) {
+      maskCanvas.width = glyphWidth;
+      maskCanvas.height = glyphHeight;
+    } else maskContext.clearRect(0, 0, glyphWidth, glyphHeight);
+    maskContext.drawImage(glyphSource(charIndex), 0, 0, CELL_W * glyphScale, CELL_H * glyphScale);
+    const rgba = maskContext.getImageData(0, 0, glyphWidth, glyphHeight).data;
+    cached = new Uint8Array(glyphWidth * glyphHeight);
+    for (let index = 0; index < cached.length; index++) cached[index] = rgba[index * 4 + 3];
+    sprites.set(charIndex, cached);
+    return cached;
+  }
+
+  function glyphColor(hue, sat, light) {
     const hueStep = Math.round(hue / 10) % 36;
     const satStep = Math.round(sat / 8);
     const lightStep = Math.round(light / 4);
-    const key = ((charIndex * 36 + hueStep) * 16 + satStep) * 32 + lightStep;
-    let cached = sprites.get(key);
-    if (!cached) {
-      if (sprites.size >= BACKGROUND_SPRITE_LIMIT) {
-        sprites.delete(sprites.keys().next().value);
-      }
-      cached = document.createElement('canvas');
-      cached.width = Math.max(1, Math.round(CELL_W * dpr * SPRITE_OVERSAMPLE));
-      cached.height = Math.max(1, Math.round(CELL_H * dpr * SPRITE_OVERSAMPLE));
-      const glyph = cached.getContext('2d');
-      glyph.font = `${FONT_SIZE * dpr * SPRITE_OVERSAMPLE}px ${FONT_STACK}`;
-      glyph.textAlign = 'center';
-      glyph.textBaseline = 'middle';
-      glyph.fillStyle = `hsl(${hueStep * 10} ${satStep * 8}% ${lightStep * 4}%)`;
-      glyph.fillText(CHARS[charIndex], cached.width / 2, cached.height / 2 + dpr * 0.5);
-      sprites.set(key, cached);
+    const key = (hueStep * 16 + satStep) * 32 + lightStep;
+    let color = colors.get(key);
+    if (!color) {
+      if (colors.size >= BACKGROUND_SPRITE_LIMIT) colors.delete(colors.keys().next().value);
+      color = hslToRgb(hueStep * 10, satStep * 8, lightStep * 4);
+      colors.set(key, color);
     }
-    return cached;
+    return color;
   }
 
   // Draw the glyph field into a world-anchored offscreen tile. Pan and zoom
@@ -278,17 +321,23 @@ export function createGraphBackground({ viewport }) {
       tileCanvas.width = deviceWidth;
       tileCanvas.height = deviceHeight;
     }
-    tileContext.setTransform(
-      dpr * cameraScale, 0, 0, dpr * cameraScale,
-      -tile.left * cameraScale * dpr, -tile.top * cameraScale * dpr,
-    );
-    tileContext.clearRect(tile.left, tile.top, tile.width, tile.height);
+    if (!raster || raster.width !== deviceWidth || raster.height !== deviceHeight) {
+      raster = tileContext.createImageData(deviceWidth, deviceHeight);
+    } else raster.data.fill(0);
 
     // Only at extreme zoom-out (glyphs under ~3px) coarsen the grid so the
     // cell count stays bounded; above that the glyphs scale continuously.
     const lod = 1 << Math.max(0, Math.ceil(Math.log2(MIN_SCREEN_CELL / (CELL_W * cameraScale))));
     const cellW = CELL_W * lod;
     const cellH = CELL_H * lod;
+    const nextGlyphWidth = Math.max(1, Math.ceil(cellW * cameraScale * dpr));
+    const nextGlyphHeight = Math.max(1, Math.ceil(cellH * cameraScale * dpr));
+    if (glyphScale !== lod * cameraScale * dpr) {
+      glyphScale = lod * cameraScale * dpr;
+      glyphWidth = nextGlyphWidth;
+      glyphHeight = nextGlyphHeight;
+      sprites.clear();
+    }
     const aspect = CELL_H / CELL_W;
     const evolve = clock * CLOUD_DYNAMICS.evolutionSpeed;
     const threshold = 0.47;
@@ -315,6 +364,9 @@ export function createGraphBackground({ viewport }) {
         const sampleY = baseSampleY - flow.lift + billowY;
         const coverNoise = fbm3(sampleX * 0.3 + 37.2, sampleY * 0.3, evolve * 0.22, 1);
         const cover = smoothstep(0.4, 0.68, coverNoise);
+        // Even the maximum possible shape + cauliflower cannot cross the
+        // threshold here, so skip the three expensive noise octaves.
+        if (1.024 * (0.15 + 1.2 * cover) <= threshold) continue;
         const shape = fbm3(sampleX, sampleY, evolve, 3);
         const cauliflower = (Math.sin(sampleX * 2.3 + evolve * 3.1)
           + Math.sin(sampleY * 2.9 - evolve * 2.2)) * 0.012;
@@ -339,15 +391,15 @@ export function createGraphBackground({ viewport }) {
           mode.fringeLight + (mode.coreLight - mode.fringeLight) * amount
             + dither + shading,
         );
-        tileContext.drawImage(
-          sprite(charIndex, hue, sat, light),
-          column * cellW - flow.windPx,
-          row * cellH,
-          cellW,
-          cellH,
+        stampGlyph(
+          raster.data, deviceWidth, deviceHeight, sprite(charIndex), glyphWidth, glyphHeight,
+          Math.round((column * cellW - flow.windPx - tile.left) * cameraScale * dpr),
+          Math.round((row * cellH - tile.top) * cameraScale * dpr),
+          glyphColor(hue, sat, light),
         );
       }
     }
+    tileContext.putImageData(raster, 0, 0);
   }
 
   function compose() {
@@ -469,7 +521,7 @@ export function createGraphBackground({ viewport }) {
     height = viewport.clientHeight;
     if (nextDpr !== dpr) {
       dpr = nextDpr;
-      sprites.clear();
+      clearGlyphs();
     }
     canvas.width = Math.max(1, Math.round(width * nextDpr));
     canvas.height = Math.max(1, Math.round(height * nextDpr));
@@ -485,7 +537,7 @@ export function createGraphBackground({ viewport }) {
   document.addEventListener('visibilitychange', handleVisibility);
   document.fonts?.ready.then(() => {
     if (destroyed) return;
-    sprites.clear();
+    clearGlyphs();
     if (active && mode.id !== 'off') paint();
   }).catch(() => {});
 

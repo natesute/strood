@@ -2,9 +2,19 @@ import {
   getAudioContext,
   getSuperdoughAudioController,
   resetGlobalEffects,
+  setAudioContext,
 } from '@strudel/webaudio';
 
 let engine = null;
+
+// Strudel's default context asks for the smallest output buffer (256 frames,
+// about 6 ms). A sequencer does not need that, and such a short deadline is
+// missed whenever the machine is busy, which is heard as crackle. 'playback'
+// gives the audio thread about 23 ms per buffer. Call before Strudel creates
+// its own context.
+export function installPlaybackAudioContext() {
+  return setAudioContext(new AudioContext({ latencyHint: 'playback' }));
+}
 
 function configureCompressor(node, settings) {
   for (const [name, value] of Object.entries(settings)) node[name].value = value;

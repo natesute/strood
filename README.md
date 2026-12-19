@@ -40,6 +40,16 @@ Keep that SSH session open and use [http://127.0.0.1:5173](http://127.0.0.1:5173
 
 Songs are `.strudel` files in `songs/`. Disk and browser edits sync live. If the browser contains unsaved work, an external edit is reported instead of overwriting the buffer. Saves use version checks and atomic replacement to prevent accidental data loss.
 
+## Club cut: After Hours
+
+Open **after hours** for a 134 BPM garage and bass-house track with a repeating synth hook, swung hats and a bouncing bassline. The 1:40 arrangement opens on the hook and has two drops, a breakdown and four linked visualisers. Cue **Lift** for a short build into **Drop**, or loop **Double drop** to shape the bass filter live. All eight parts are synthesised locally.
+
+## Showcase: Glass Engine
+
+Open **glass engine**, switch to **Graph** and press Play for an original two-minute experimental electronic piece. Seven synthesised parts move through six cueable scenes, from sparse FM fragments to broken percussion and a crystalline melody. It uses five linked visualisers and needs no sample downloads. Try looping **Lattice**, then shaping the FM ratios or muting individual tracks.
+
+The [performance notes](performance/README.md) include the measured rendering improvements and a reproducible benchmark.
+
 ## Patch editor
 
 Open **Patch** to build modular instruments. The patch editor has a searchable module palette, undo and redo, keyboard-accessible controls, zoom, fit-to-view and patch save/load. Patches are JSON files in `synth-modules/patches/`.

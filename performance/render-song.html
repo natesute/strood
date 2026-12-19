@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Strood offline song check</title><body><p id="status">Ready</p><script type="module">
+window.inspectSong = async (name) => {
+  const core = await import('@strudel/core');
+  const { transpiler } = await import('@strudel/transpiler');
+  const { parseSections } = await import('/src/song-metadata.js');
+  await core.evalScope(core, import('@strudel/mini'), import('@strudel/tonal'), import('@strudel/webaudio'));
+  const code = (await (await fetch(`/api/songs/${encodeURIComponent(name)}`)).text()).replace(/\._[a-z]+\(\{[^}]*\}\)/g, '');
+  const session = core.repl({ transpiler, getTime: () => 0, defaultOutput: () => {} });
+  const pattern = await session.evaluate(code, false);
+  if (!pattern) throw new Error(session.state.evalError?.message || 'Song did not compile');
+  return parseSections(code).map(section => {
+    const haps = pattern.queryArc(section.start, section.end).filter(hap => hap.hasOnset());
+    for (const hap of haps) {
+      if (hap.value.note != null && !Number.isFinite(core.getFrequency(hap))) throw new Error('Invalid note');
+      if (!Number.isFinite(hap.value.gain)) throw new Error('Invalid gain');
+    }
+    return { ...section, events: haps.length, orbits: [...new Set(haps.map(hap => hap.value.orbit))] };
+  });
+};
+
+// Keep Strudel's bundled audio helpers on one offline context. Its packaged
+// renderPatternAudio switches contexts midway, which breaks effect sends.
+window.renderSong = async (name, begin = 0, end = 72, bpm = 142) => {
+  const cps = bpm / 240;
+  const context = new OfflineAudioContext(2, Math.ceil((end - begin) / cps * 44100), 44100);
+  const NativeAudioContext = window.AudioContext;
+  window.AudioContext = function () { return context; };
+  window.AudioContext.prototype = NativeAudioContext.prototype;
+  const { evalScope, repl } = await import('@strudel/core');
+  const { transpiler } = await import('@strudel/transpiler');
+  const audio = await import('@strudel/webaudio');
+  await evalScope(import('@strudel/core'), import('@strudel/mini'), import('@strudel/tonal'), audio);
+  await audio.initAudio();
+  await audio.registerSynthSounds();
+  const code = (await (await fetch(`/api/songs/${encodeURIComponent(name)}`)).text()).replace(/\._[a-z]+\(\{[^}]*\}\)/g, '');
+  const session = repl({ transpiler, getTime: () => 0, defaultOutput: () => {} });
+  const pattern = await session.evaluate(code, false);
+  if (!pattern) throw new Error(session.state.evalError?.message || 'Song did not compile');
+  const haps = pattern.queryArc(begin, end, { _cps: cps }).filter(hap => hap.hasOnset()).sort((a,b) => a.whole.begin - b.whole.begin);
+  const byOrbit = {};
+  for (const hap of haps) {
+    byOrbit[hap.value.orbit] = (byOrbit[hap.value.orbit] || 0) + 1;
+    await audio.webaudioOutput(hap, 0, hap.duration / cps, cps, (hap.whole.begin - begin) / cps);
+  }
+  const rendered = await context.startRendering();
+  const length = rendered.length;
+  const buffer = new ArrayBuffer(44 + length * 4);
+  const view = new DataView(buffer);
+  const text = (offset, value) => [...value].forEach((c,i) => view.setUint8(offset+i,c.charCodeAt(0)));
+  text(0,'RIFF');view.setUint32(4,36+length*4,true);text(8,'WAVE');text(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,2,true);view.setUint32(24,44100,true);view.setUint32(28,176400,true);view.setUint16(32,4,true);view.setUint16(34,16,true);text(36,'data');view.setUint32(40,length*4,true);
+  const channels = [rendered.getChannelData(0),rendered.getChannelData(1)];
+  let peak=0,sum=0;
+  for(let i=0;i<length;i++) for(let c=0;c<2;c++) {const value=channels[c][i];peak=Math.max(peak,Math.abs(value));sum+=value*value;view.setInt16(44+(i*2+c)*2,Math.max(-1,Math.min(1,value))*32767,true);}
+  const result={events:haps.length,byOrbit,begin,end,seconds:length/44100,peakDb:20*Math.log10(peak),rmsDb:20*Math.log10(Math.sqrt(sum/(length*2)))};
+  document.getElementById('status').textContent=JSON.stringify(result);
+  const link=document.createElement('a');link.download=`${name}.wav`;link.href=URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}));link.click();
+  return result;
+};
+</script></body></html>

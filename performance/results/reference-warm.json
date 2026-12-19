@@ -1,0 +1,722 @@
+[
+  {
+    "trial": 0,
+    "mode": "code-playing",
+    "seconds": 8.286690999986604,
+    "taskMs": 1299.328,
+    "scriptMs": 335.92699999999996,
+    "layoutMs": 26.697000000000006,
+    "styleMs": 50.209999999999994,
+    "heapMB": 27.729492,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 7034
+      },
+      {
+        "name": "(program) :0",
+        "ms": 879
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:965",
+        "ms": 26
+      },
+      {
+        "name": "syncCanvasSize /main.js:1235",
+        "ms": 22
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 21
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:920",
+        "ms": 19
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4009",
+        "ms": 16
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 15
+      },
+      {
+        "name": "get spanCycles /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4012",
+        "ms": 12
+      },
+      {
+        "name": "floor /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:1482",
+        "ms": 8
+      },
+      {
+        "name": "(anonymous) /visualizers.js:1100",
+        "ms": 8
+      },
+      {
+        "name": "s2 /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:5981",
+        "ms": 7
+      },
+      {
+        "name": "createGain :0",
+        "ms": 6
+      },
+      {
+        "name": "insertBefore :0",
+        "ms": 6
+      },
+      {
+        "name": "E2 /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:3648",
+        "ms": 6
+      },
+      {
+        "name": "Tn /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4185",
+        "ms": 5
+      },
+      {
+        "name": "measure /node_modules/.vite/deps/chunk-GW6ZPJDT.js?v=85e89dbf:5985",
+        "ms": 5
+      },
+      {
+        "name": "removeChild :0",
+        "ms": 5
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "graph-playing",
+    "seconds": 8.100325000006706,
+    "taskMs": 2452.761,
+    "scriptMs": 672.4339999999999,
+    "layoutMs": 18.624000000000002,
+    "styleMs": 33.929000000000016,
+    "heapMB": 23.349752,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 5643
+      },
+      {
+        "name": "(program) :0",
+        "ms": 1809
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 279
+      },
+      {
+        "name": "(anonymous) /visualizers.js:890",
+        "ms": 79
+      },
+      {
+        "name": "noise3 /src/graph-background.js:126",
+        "ms": 33
+      },
+      {
+        "name": "fbm3 /src/graph-background.js:153",
+        "ms": 31
+      },
+      {
+        "name": "Ue2 /node_modules/.vite/deps/@strudel_webaudio.js?v=c98378fc:470",
+        "ms": 23
+      },
+      {
+        "name": "renderTile /src/graph-background.js:266",
+        "ms": 18
+      },
+      {
+        "name": "fillText :0",
+        "ms": 15
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:965",
+        "ms": 13
+      },
+      {
+        "name": "sprite /src/graph-background.js:238",
+        "ms": 12
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 10
+      },
+      {
+        "name": "getContext :0",
+        "ms": 8
+      },
+      {
+        "name": "(anonymous) /visualizers.js:1100",
+        "ms": 7
+      },
+      {
+        "name": "stroke :0",
+        "ms": 6
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:920",
+        "ms": 6
+      },
+      {
+        "name": "connect :0",
+        "ms": 5
+      },
+      {
+        "name": "mirrorVisualizers /src/graph-view.js:1979",
+        "ms": 5
+      }
+    ]
+  },
+  {
+    "trial": 0,
+    "mode": "graph-stopped",
+    "seconds": 8.09604199999012,
+    "taskMs": 2035.7450000000003,
+    "scriptMs": 442.03700000000003,
+    "layoutMs": 0,
+    "styleMs": 0,
+    "heapMB": 24.985548,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 6129
+      },
+      {
+        "name": "(program) :0",
+        "ms": 1515
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 284
+      },
+      {
+        "name": "fbm3 /src/graph-background.js:153",
+        "ms": 49
+      },
+      {
+        "name": "noise3 /src/graph-background.js:126",
+        "ms": 28
+      },
+      {
+        "name": "renderTile /src/graph-background.js:266",
+        "ms": 23
+      },
+      {
+        "name": "sprite /src/graph-background.js:238",
+        "ms": 15
+      },
+      {
+        "name": "fillText :0",
+        "ms": 13
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 8
+      },
+      {
+        "name": "frame /src/graph-background.js:436",
+        "ms": 6
+      },
+      {
+        "name": "mixAngle /src/graph-background.js:190",
+        "ms": 4
+      },
+      {
+        "name": "getContext :0",
+        "ms": 3
+      },
+      {
+        "name": "send :0",
+        "ms": 2
+      },
+      {
+        "name": "mirrorVisualizers /src/graph-view.js:1979",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "code-playing",
+    "seconds": 8.109731000004103,
+    "taskMs": 1200.5059999999999,
+    "scriptMs": 348.24699999999996,
+    "layoutMs": 32.001999999999995,
+    "styleMs": 46.193999999999996,
+    "heapMB": 18.504868,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 6966
+      },
+      {
+        "name": "(program) :0",
+        "ms": 817
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 34
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4009",
+        "ms": 19
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:965",
+        "ms": 16
+      },
+      {
+        "name": "drawRipples /main.js:1342",
+        "ms": 15
+      },
+      {
+        "name": "syncCanvasSize /main.js:1235",
+        "ms": 14
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 10
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:920",
+        "ms": 10
+      },
+      {
+        "name": "s2 /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4353",
+        "ms": 10
+      },
+      {
+        "name": "get spanCycles /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4012",
+        "ms": 9
+      },
+      {
+        "name": "insertBefore :0",
+        "ms": 7
+      },
+      {
+        "name": "s2 /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:5981",
+        "ms": 7
+      },
+      {
+        "name": "readMasterMeter /src/audio-engine.js:108",
+        "ms": 5
+      },
+      {
+        "name": "measure /node_modules/.vite/deps/chunk-GW6ZPJDT.js?v=85e89dbf:5985",
+        "ms": 5
+      },
+      {
+        "name": "(anonymous) /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4282",
+        "ms": 5
+      },
+      {
+        "name": "sync /node_modules/.vite/deps/chunk-GW6ZPJDT.js?v=85e89dbf:1856",
+        "ms": 4
+      },
+      {
+        "name": "floor /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:1482",
+        "ms": 4
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "graph-playing",
+    "seconds": 8.092917999980273,
+    "taskMs": 2553.8650000000002,
+    "scriptMs": 893.485,
+    "layoutMs": 18.354000000000003,
+    "styleMs": 46.11699999999999,
+    "heapMB": 23.127812,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 5595
+      },
+      {
+        "name": "(program) :0",
+        "ms": 1556
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 414
+      },
+      {
+        "name": "(anonymous) /visualizers.js:890",
+        "ms": 63
+      },
+      {
+        "name": "fbm3 /src/graph-background.js:153",
+        "ms": 47
+      },
+      {
+        "name": "renderTile /src/graph-background.js:266",
+        "ms": 31
+      },
+      {
+        "name": "Ue2 /node_modules/.vite/deps/@strudel_webaudio.js?v=c98378fc:470",
+        "ms": 30
+      },
+      {
+        "name": "(anonymous) /visualizers.js:827",
+        "ms": 28
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 28
+      },
+      {
+        "name": "noise3 /src/graph-background.js:126",
+        "ms": 28
+      },
+      {
+        "name": "fillText :0",
+        "ms": 25
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4009",
+        "ms": 21
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:920",
+        "ms": 18
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:965",
+        "ms": 11
+      },
+      {
+        "name": "gcd /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:1153",
+        "ms": 9
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 9
+      },
+      {
+        "name": "o /node_modules/.vite/deps/chunk-LPBMN6LY.js?v=85e89dbf:71",
+        "ms": 7
+      },
+      {
+        "name": "resolveGraphActivity /src/graph-model.js:568",
+        "ms": 7
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "mode": "graph-stopped",
+    "seconds": 8.049941000004765,
+    "taskMs": 1882.364,
+    "scriptMs": 368.72400000000005,
+    "layoutMs": 0,
+    "styleMs": 0,
+    "heapMB": 21.532096,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 6236
+      },
+      {
+        "name": "(program) :0",
+        "ms": 1445
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 265
+      },
+      {
+        "name": "renderTile /src/graph-background.js:266",
+        "ms": 30
+      },
+      {
+        "name": "fbm3 /src/graph-background.js:153",
+        "ms": 18
+      },
+      {
+        "name": "noise3 /src/graph-background.js:126",
+        "ms": 17
+      },
+      {
+        "name": "fillText :0",
+        "ms": 9
+      },
+      {
+        "name": "sprite /src/graph-background.js:238",
+        "ms": 6
+      },
+      {
+        "name": "getContext :0",
+        "ms": 5
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 3
+      },
+      {
+        "name": "clearRect :0",
+        "ms": 3
+      },
+      {
+        "name": "frame /src/graph-background.js:436",
+        "ms": 2
+      },
+      {
+        "name": "mirrorVisualizers /src/graph-view.js:1979",
+        "ms": 2
+      },
+      {
+        "name": "fillRect :0",
+        "ms": 2
+      },
+      {
+        "name": "mixAngle /src/graph-background.js:190",
+        "ms": 2
+      },
+      {
+        "name": "send :0",
+        "ms": 1
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "mode": "code-playing",
+    "seconds": 8.114892999990843,
+    "taskMs": 1176.47,
+    "scriptMs": 318.17400000000004,
+    "layoutMs": 29.706999999999997,
+    "styleMs": 52.437,
+    "heapMB": 24.026,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 6967
+      },
+      {
+        "name": "(program) :0",
+        "ms": 804
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 29
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:965",
+        "ms": 25
+      },
+      {
+        "name": "syncCanvasSize /main.js:1235",
+        "ms": 16
+      },
+      {
+        "name": "_B /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4009",
+        "ms": 14
+      },
+      {
+        "name": "floor /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:1482",
+        "ms": 14
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 13
+      },
+      {
+        "name": "drawRipples /main.js:1342",
+        "ms": 12
+      },
+      {
+        "name": "s2 /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:5981",
+        "ms": 10
+      },
+      {
+        "name": "newFraction /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:920",
+        "ms": 10
+      },
+      {
+        "name": "(anonymous) /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4282",
+        "ms": 7
+      },
+      {
+        "name": "Tn /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4185",
+        "ms": 7
+      },
+      {
+        "name": "(anonymous) /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4553",
+        "ms": 6
+      },
+      {
+        "name": "sync /node_modules/.vite/deps/chunk-GW6ZPJDT.js?v=85e89dbf:1856",
+        "ms": 5
+      },
+      {
+        "name": "get duration /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4084",
+        "ms": 5
+      },
+      {
+        "name": "batchRipplesByStyle /main.js:1279",
+        "ms": 5
+      },
+      {
+        "name": "filterMusicalLocations /main.js:1450",
+        "ms": 4
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "mode": "graph-playing",
+    "seconds": 8.08076500002062,
+    "taskMs": 2057.1059999999998,
+    "scriptMs": 578.8259999999999,
+    "layoutMs": 14.507,
+    "styleMs": 33.254999999999995,
+    "heapMB": 24.399812,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 6125
+      },
+      {
+        "name": "(program) :0",
+        "ms": 1370
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 291
+      },
+      {
+        "name": "(anonymous) /visualizers.js:890",
+        "ms": 63
+      },
+      {
+        "name": "fbm3 /src/graph-background.js:153",
+        "ms": 21
+      },
+      {
+        "name": "renderTile /src/graph-background.js:266",
+        "ms": 18
+      },
+      {
+        "name": "parse /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:965",
+        "ms": 14
+      },
+      {
+        "name": "noise3 /src/graph-background.js:126",
+        "ms": 13
+      },
+      {
+        "name": "Ue2 /node_modules/.vite/deps/@strudel_webaudio.js?v=c98378fc:470",
+        "ms": 13
+      },
+      {
+        "name": "fillText :0",
+        "ms": 11
+      },
+      {
+        "name": "sprite /src/graph-background.js:238",
+        "ms": 8
+      },
+      {
+        "name": "getBoundingClientRect :0",
+        "ms": 6
+      },
+      {
+        "name": "(anonymous) /visualizers.js:1100",
+        "ms": 6
+      },
+      {
+        "name": "resolveGraphActivity /src/graph-model.js:568",
+        "ms": 5
+      },
+      {
+        "name": "compare /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:1460",
+        "ms": 5
+      },
+      {
+        "name": "combineContext /node_modules/.vite/deps/chunk-RQVKP6WX.js?v=85e89dbf:4154",
+        "ms": 5
+      },
+      {
+        "name": "createGain :0",
+        "ms": 5
+      },
+      {
+        "name": "stroke :0",
+        "ms": 5
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "mode": "graph-stopped",
+    "seconds": 8.134155000007013,
+    "taskMs": 1786.828,
+    "scriptMs": 390.0029999999999,
+    "layoutMs": 0,
+    "styleMs": 0,
+    "heapMB": 25.282272,
+    "top": [
+      {
+        "name": "(idle) :0",
+        "ms": 6374
+      },
+      {
+        "name": "(program) :0",
+        "ms": 1336
+      },
+      {
+        "name": "drawImage :0",
+        "ms": 247
+      },
+      {
+        "name": "fbm3 /src/graph-background.js:153",
+        "ms": 33
+      },
+      {
+        "name": "noise3 /src/graph-background.js:126",
+        "ms": 20
+      },
+      {
+        "name": "fillText :0",
+        "ms": 15
+      },
+      {
+        "name": "renderTile /src/graph-background.js:266",
+        "ms": 11
+      },
+      {
+        "name": "mixAngle /src/graph-background.js:190",
+        "ms": 6
+      },
+      {
+        "name": "getContext :0",
+        "ms": 6
+      },
+      {
+        "name": "send :0",
+        "ms": 6
+      },
+      {
+        "name": "sprite /src/graph-background.js:238",
+        "ms": 5
+      },
+      {
+        "name": "frame /src/graph-background.js:436",
+        "ms": 3
+      },
+      {
+        "name": "(garbage collector) :0",
+        "ms": 3
+      },
+      {
+        "name": "mirrorVisualizers /src/graph-view.js:1979",
+        "ms": 2
+      },
+      {
+        "name": "(anonymous) /@vite/client:440",
+        "ms": 2
+      }
+    ]
+  }
+]

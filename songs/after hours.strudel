@@ -1,0 +1,151 @@
+// AFTER HOURS
+// Original club cut for Strood. 134 BPM, C# minor, 56 bars (1:40).
+// Hook first, then a short lift into the drop. No sample downloads.
+// For a short DJ clip, cue Lift and let it run into Drop.
+// In Graph, loop Drop and play with bassVoice's filter or hookVoice's FM.
+setcpm(134/4)
+
+const arrangement = [
+  { section: 'Hook', cycles: 4 },
+  { section: 'Lift', cycles: 4 },
+  { section: 'Drop', cycles: 16 },
+  { section: 'Air', cycles: 8 },
+  { section: 'Reload', cycles: 4 },
+  { section: 'Double drop', cycles: 16 },
+  { section: 'Last call', cycles: 4 },
+]
+
+const master = .7
+const solo = 'all'
+const kickMix = { gain: 1, pan: .5, mute: false }
+const clapMix = { gain: .85, pan: .5, mute: false }
+const hatsMix = { gain: .62, pan: null, mute: false }
+const bassMix = { gain: .95, pan: .5, mute: false }
+const hookMix = { gain: .8, pan: null, mute: false }
+const chordsMix = { gain: .58, pan: null, mute: false }
+const airMix = { gain: .48, pan: .5, mute: false }
+const fxMix = { gain: .5, pan: null, mute: false }
+const track = (
+  name,
+  pattern,
+  { gain = 1, pan = null, mute = false } = {}
+) => {
+  const level = master * gain * (!mute && (solo === 'all' || solo === name) ? 1 : 0)
+  const balanced = pattern.mul({ gain: level })
+  return pan === null ? balanced : balanced.pan(pan)
+}
+
+// Short, rounded kick. A half-bar of empty space announces each drop.
+const fourFloor = note("cs1*4")
+const kickLift = arrange([3, fourFloor], [1, note("cs1 cs1 ~ ~")])
+const kickDrop = arrange([7, fourFloor], [1, note("cs1 cs1 cs1 [cs1 cs1]")])
+const kickSong = arrange(
+  [4, fourFloor], [4, kickLift], [16, kickDrop], [8, silence],
+  [4, kickLift], [16, kickDrop], [3, fourFloor], [1, silence]
+)
+const kickVoice = kickSong.sound('sine').penv(34).pdecay(.032)
+  .attack(.001).decay(.17).sustain(0).release(.025).shape(.22).lpf(1500).gain(.95)
+  ._orbit({ size: 210 })
+// @track kick | Four to the floor
+kick$: track('kick', kickVoice.orbit(1).color('#ffad63'), kickMix)
+
+// A layered noise clap, with a tiny flam rather than a long wash.
+const clapBeat = s("~ white ~ white")
+const clapFlam = s("~ [white white ~ ~] ~ [white white ~ ~]")
+const clapBuild = arrange(
+  [2, clapBeat], [1, s("white*8")], [1, s("[white*8] [white*8] ~ ~")]
+)
+const clapSong = arrange(
+  [4, clapBeat], [4, clapBuild], [16, stack(clapBeat, clapFlam.gain(.24))],
+  [8, silence], [4, clapBuild], [16, stack(clapBeat, clapFlam.gain(.24))],
+  [3, clapBeat], [1, silence]
+)
+const clapVoice = clapSong.attack(.001).decay(.105).sustain(0).release(.018)
+  .hpf(1100).lpf(6800).room(.12).size(.7).mul({ gain: .48 })
+// @track clap | Backbeat
+clap$: track('clap', clapVoice.orbit(2).color('#ff8298'), clapMix)
+
+// Offbeat air plus quiet shuffled sixteenths. The loud accents stay simple.
+const offHat = s("~ white ~ white ~ white ~ white")
+  .decay(.065).gain(.22).pan(.62)
+const ghostHat = s("white*16").gain(".07 .025 .08 .035")
+  .decay(.016).pan(".32 .68").swingBy(.16, 4)
+const hatGroove = stack(offHat, ghostHat)
+const hatsSong = arrange(
+  [4, offHat], [4, ghostHat], [16, hatGroove], [4, silence], [4, offHat],
+  [4, ghostHat], [16, hatGroove], [3, offHat], [1, silence]
+)
+const hatsVoice = hatsSong.attack(.001).sustain(0).release(.009).hpf(7200)
+// @track hats | Shuffle
+hats$: track('hats', hatsVoice.orbit(3).color('#74e9d0'), hatsMix)
+
+// Two-bar call and response. The bass leaves the kick's downbeat open.
+const bassNotes = note("<[~ cs2 ~ cs2 ~ gs1 b1 cs2] [~ cs2 ~ e2 ~ gs1 ~ b1] [~ a1 ~ a1 ~ e2 gs1 a1] [~ b1 ~ b1 ~ fs2 ds2 b1]>")
+const bassTurn = note("<[~ cs2 ~ cs2 e2 ~ gs1 b1] [~ cs2 ~ e2 ~ gs2 [b1 cs2] ~] [~ a1 ~ a1 cs2 ~ e2 gs1] [~ b1 ~ fs2 ~ ds2 b1 [b1 cs2]]>")
+const bassSong = arrange(
+  [4, bassNotes.lpf(480)], [4, silence], [16, bassNotes], [8, silence],
+  [4, silence], [16, bassTurn], [3, bassNotes.lpf(550)], [1, silence]
+)
+const bassVoice = bassSong.sound('sine').fm(1.35).fmh(1)
+  .attack(.004).decay(.16).sustain(.08).release(.045)
+  .lpf("<1100 1450 850 1700>").shape(.17).gain(.67).swingBy(.1, 4)
+  ._scope({ width: 460, height: 110 })
+// @track bass | Bounce
+bass$: track('bass', bassVoice.orbit(4).color('#ab91ff'), bassMix)
+
+// A singable four-bar hook. The rests make room for the bass to answer.
+const hookNotes = note("<[~ cs5 e5 ~ gs5 ~ e5 ds5] [cs5 ~ e5 ~ b5 ~ gs5 ~] [~ cs5 e5 ~ gs5 ~ e5 cs5] [ds5 ~ fs5 e5 ~ ds5 b4 ~]>")
+const hookTease = hookNotes.lpf(2400)
+const hookLift = arrange([2, hookNotes], [1, note("gs5 e5 cs5 e5 gs5 b5 gs5 e5")], [1, note("cs6 ~ ~ ~")])
+const hookDouble = stack(hookNotes, hookNotes.add(note(12)).gain(.16).pan(.72))
+const hookSong = arrange(
+  [4, hookTease], [4, hookLift], [16, hookNotes],
+  [4, hookNotes.slow(2)], [4, hookTease], [4, hookLift],
+  [16, hookDouble], [4, hookNotes.slow(2)]
+)
+const hookVoice = hookSong.sound('sine').fm(1.1).fmh(2)
+  .attack(.003).decay(.19).sustain(0).release(.085).hpf(450)
+  .delay(".23:.168:.28").room(.16).size(1.2).pan(.44).mul({ gain: .47 })
+  ._helix({ size: 210, turns: 2 })
+// @track hook | After hours
+hook$: track('hook', hookVoice.orbit(5).color('#fbb7ea'), hookMix)
+
+// Minor-nine stabs: C#m9, C#m9, Amaj9, Badd9. Pumped by the note rhythm.
+const chordNotes = note("<[cs4,e4,gs4,b4,ds5] [cs4,e4,gs4,b4,ds5] [a3,cs4,e4,gs4,b4] [b3,ds4,fs4,cs5]>")
+const chordStabs = chordNotes.struct("~ 1 ~ 1 ~ 1 ~ 1")
+const chordsSong = arrange(
+  [4, silence], [4, chordStabs], [16, chordStabs], [8, silence],
+  [4, chordStabs], [16, chordStabs], [4, silence]
+)
+const chordsVoice = chordsSong.sound('triangle').attack(.006).decay(.11)
+  .sustain(0).release(.055).hpf(350).lpf(2600).pan(.6)
+  .delay(".13:.224:.22").room(.18).size(1.4).gain(.16)
+  ._interference({ size: 240 })
+// @track chords | Neon stabs
+chords$: track('chords', chordsVoice.orbit(6).color('#92d5ff'), chordsMix)
+
+// The breakdown exposes the harmony before the groove returns.
+const padNotes = note("<[cs4,e4,gs4,b4] [a3,cs4,e4,gs4] [e4,gs4,b4,fs5] [b3,ds4,fs4,cs5]>").slow(2)
+const airSong = arrange(
+  [8, silence], [16, silence], [8, padNotes], [4, padNotes],
+  [16, silence], [4, padNotes]
+)
+const airVoice = airSong.sound('triangle').attack(.24).decay(.3).sustain(.4)
+  .release(.65).hpf(300).lpf(1700).room(.45).size(3).gain(.18)
+// @track air | Blue hour
+air$: track('air', airVoice.orbit(7).color('#afc4ff'), airMix)
+
+// Four-bar lift, followed by a short cymbal-like splash on the drop.
+const rise = s("white*8").attack(.025).decay(.11).sustain(0).release(.04)
+  .hpf(3200).lpf("<4200 6500 9500 13000>").gain("<.035 .06 .1 .14>")
+const riseCut = arrange([3, rise], [1, s("white white ~ ~").attack(.01)
+  .decay(.12).sustain(0).release(.015).hpf(6000).gain(.16)])
+const splash = s("white ~ ~ ~").slow(4).attack(.001).decay(.65)
+  .sustain(0).release(.12).hpf(6500).lpf(12500).gain(.18)
+const fxSong = arrange(
+  [4, silence], [4, riseCut], [4, splash], [12, silence], [8, silence],
+  [4, riseCut], [4, splash], [12, silence], [4, silence]
+)
+const fxVoice = fxSong.pan(.54).room(.2).size(1.6)
+// @track fx | Hands up
+fx$: track('fx', fxVoice.orbit(8).color('#fce5a1'), fxMix)

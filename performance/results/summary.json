@@ -1,0 +1,47 @@
+{
+  "scope": "Local isolated operation timings. No reliable overall application CPU or battery-life improvement can be inferred.",
+  "cloudTile": {
+    "beforeMedianMs": 77.70000000298023,
+    "afterMedianMs": 14.850000008940697,
+    "speedup": 5.232323229373711,
+    "source": "clouds.json"
+  },
+  "kernels": {
+    "diff": {
+      "beforeMedianMs": 90.54408750000002,
+      "afterMedianMs": 7.3279319333333355,
+      "speedup": 12.35602190682648
+    },
+    "heldWave": {
+      "beforeMedianMs": 20.613419433333185,
+      "afterMedianMs": 1.113972233333334,
+      "speedup": 18.504428401820885
+    },
+    "changingWave": {
+      "beforeMedianMs": 13.331583333333402,
+      "afterMedianMs": 25.002050000000114,
+      "speedup": 0.5332196093253689
+    }
+  },
+  "kernelLimitations": "Latest run had large within-run timing variation. Changing geometry measured slower, so no improvement is claimed for that path. Earlier interleaved run recorded approximately 93x for one-line differences, 18x for held waves, and 8% slower for changing waves. Latest run supersedes those headline numbers; retain the variability as an unresolved measurement limitation.",
+  "wholeBrowser": {
+    "conclusion": "Inconclusive under shared machine load; unchanged Code control also varied substantially. Do not advertise an overall CPU percentage.",
+    "sources": [
+      "before.json",
+      "raster.json",
+      "reference-warm.json",
+      "final.json"
+    ]
+  },
+  "verification": {
+    "unitTests": 100,
+    "lint": "passed",
+    "productionBuild": "passed; existing large-chunk warning",
+    "browser": "42/43 in full run; failed highlight check and fake-clock assumption corrected, both passed focused reruns; affected graph/visualiser workflows passed",
+    "song": [
+      "song-check.json",
+      "song-structure.json",
+      "song-render.json"
+    ]
+  }
+}
